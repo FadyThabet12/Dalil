@@ -1,0 +1,60 @@
+# NOT VERIFIED: written without Docker access. First run `docker compose config`, then `docker compose up --build`.
+# Fixed-corpus initialisation (developer action, once per dataset revision):
+#   docker compose --profile init run --rm indexer
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: adip
+      POSTGRES_DB: adip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U adip"], interval: 5s, retries: 12}
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    volumes: [qdrant:/qdrant/storage]
+    ports: ["127.0.0.1:6333:6333"]
+  backend:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://adip:${POSTGRES_PASSWORD}@postgres:5432/adip
+      QDRANT_URL: http://qdrant:6333
+      INDEX_MANIFEST_PATH: /srv/data/processed/index_manifest.json
+      REPORTS_DIR: /srv/mlops/reports
+    volumes:
+      - ./data/processed:/srv/data/processed:ro
+      - ./mlops/reports:/srv/mlops/reports:ro
+    depends_on: {postgres: {condition: service_healthy}, qdrant: {condition: service_started}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 15s
+      retries: 6
+      start_period: 90s
+  frontend:
+    build: {context: frontend}
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [backend]
+  indexer:
+    profiles: ["init"]
+    build: {context: ., dockerfile: deployment/docker/ml.Dockerfile}
+    env_file: .env
+    environment: {QDRANT_URL: "http://qdrant:6333"}
+    volumes: ["./data:/srv/data", "./mlops:/srv/mlops"]
+    depends_on: [qdrant]
+    command: ["sh", "-c", "python scripts/build_corpus.py --revision $${DATASET_REVISION:?pin it} && python scripts/index_corpus.py"]
+  prometheus:
+    profiles: ["monitoring"]
+    image: prom/prometheus:v2.55.1
+    volumes: ["./deployment/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro",
+              "./deployment/monitoring/metrics_token:/etc/prometheus/metrics_token:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    profiles: ["monitoring"]
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set GRAFANA_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes: ["./deployment/monitoring/grafana:/etc/grafana/provisioning:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+volumes: {pgdata: {}, qdrant: {}}

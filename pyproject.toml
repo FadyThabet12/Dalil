@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+include = ["ai*", "backend*", "mlops*"]
+[project]
+name = "arabic-document-intelligence"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "ADIP: Arabic RAG question answering over the fixed ArabicRAGB corpus"
+
+[project.optional-dependencies]
+# ai/ core has NO required runtime deps (stdlib only). Heavy deps are lazy-imported.
+ml = ["datasets", "huggingface_hub", "sentence-transformers", "torch", "qdrant-client"]
+backend = ["fastapi", "uvicorn[standard]", "pydantic>=2", "pydantic-settings", "sqlalchemy>=2",
+           "alembic", "psycopg[binary]", "pyjwt", "passlib[argon2]", "prometheus-client"]
+mlops = ["dvc", "mlflow", "ragas"]
+dev = ["pytest", "ruff", "httpx"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+# Compact one-line style is used deliberately in places.
+ignore = ["E701", "E702", "E731", "E401", "E402", "E741", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "backend/tests"]

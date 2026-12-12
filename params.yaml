@@ -1,0 +1,4 @@
+dataset:
+  revision: REPLACE_WITH_COMMIT_SHA   # printed by scripts/inspect_dataset.py
+embedding:
+  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
