@@ -1,0 +1,35 @@
+{
+  "experiment": "retrieval-eval",
+  "timestamp": "2026-12-12T11:32:20Z",
+  "git_commit": "unknown",
+  "params": {
+    "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "reranker": null,
+    "split": "dev",
+    "top_k": 10,
+    "dataset_revision": "9427b6c04c6bb8c85e45cb32071cf6a7978280d2",
+    "preprocessing_version": "arnorm-a348037620",
+    "corpus_passages": 3517,
+    "corpus_hash": "3fc222427f4a3570d435e9cac884208f841664ba12582976c08e2642b7cd90b9"
+  },
+  "metrics": {
+    "recall@1": 0.18632958801498128,
+    "precision@1": 0.18632958801498128,
+    "mrr@1": 0.18632958801498128,
+    "ndcg@1": 0.18632958801498128,
+    "recall@3": 0.26779026217228463,
+    "precision@3": 0.08926342072409463,
+    "mrr@3": 0.22191011235955063,
+    "ndcg@3": 0.23367996881353786,
+    "recall@5": 0.299625468164794,
+    "precision@5": 0.05992509363295915,
+    "mrr@5": 0.22916666666666669,
+    "ndcg@5": 0.24677514363742623,
+    "recall@10": 0.3661048689138577,
+    "precision@10": 0.03661048689138603,
+    "mrr@10": 0.23798228404969976,
+    "ndcg@10": 0.268224088946955,
+    "n_queries": 1068.0
+  },
+  "tracked_in": "json"
+}

@@ -1,0 +1,16 @@
+# UNTESTED (dvc not installed in build sandbox). Remote: see docs/mlops/mlops.md
+stages:
+  build_corpus:
+    cmd: python scripts/build_corpus.py --revision ${dataset.revision} --out data/processed
+    params: [dataset]
+    outs: [data/processed/passages.jsonl, data/processed/queries.jsonl, data/processed/report.json]
+  index:
+    cmd: python scripts/index_corpus.py --embedder ${embedding.model} --manifest data/processed/index_manifest.json
+    deps: [data/processed/passages.jsonl, ai/pipeline/indexing/indexer.py]
+    params: [embedding]
+    outs: [data/processed/index_manifest.json]
+  eval_retrieval:
+    cmd: python scripts/evaluate_retrieval.py --embedder ${embedding.model} --split dev
+    deps: [data/processed/passages.jsonl, data/processed/queries.jsonl]
+    params: [embedding]
+    metrics: [mlops/reports/retrieval_paraphrase-multilingual-MiniLM-L12-v2_dev.json]
