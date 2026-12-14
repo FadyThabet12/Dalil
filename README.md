@@ -26,17 +26,16 @@
 
 ---
 
-**Arabic Document Intelligence Platform (ADIP)** is an Arabic-first **Retrieval-Augmented Generation (RAG)** system. Open the page, ask a question in Arabic (Modern Standard or dialect), and get an answer **grounded in retrieved passages** from the fixed **ArabicRAGB** dataset, with the sources shown next to it.
+*Dalil** is an Arabic Document Intelligence Platform (ADIP) **Retrieval-Augmented Generation (RAG)** system. Open the page, ask a question in Arabic (Modern Standard or dialect), and get an answer **grounded in retrieved passages** from the fixed **ArabicRAGB** dataset, with the sources shown next to it.
 
 There is **no login and no upload**. If the question is outside the data, the assistant says so instead of guessing, and **no LLM call is made** in that case.
 
 
+##  Table of Contents
 
-## 📑 Table of Contents
-
-- [Key Features](#-key-features)
+- [ Key Features](#-key-features)
 - [ System Architecture](-system-architecture)
-- [Technology Stack](#-technology-stack)
+- [ Technology Stack](#-technology-stack)
 - [ Project Structure](#-project-structure)
 - [ Dataset & Preprocessing](-dataset--preprocessing)
 - [ Installation & Setup](#-installation--setup)
@@ -80,13 +79,13 @@ There is **no login and no upload**. If the question is outside the data, the as
 flowchart TD
     A([ Arabic Question]) --> B[ Guardrails<br/>length · PII · injection · rate limit]
     B --> C{ Cache hit?}
-    C -- yes --> Z([Cached Answer])
+    C -- yes --> Z([ Cached Answer])
     C -- no --> D[ Normalize Query<br/>same as indexed passages]
     D --> E[ Embed + Retrieve<br/>Qdrant top-K]
     E --> F{ Best passage<br/>close enough?}
     F -- no --> G([ Outside my data<br/>no LLM call])
     F -- yes --> H[ LLM Generation<br/>sources as S1..Sn]
-    H --> I[Citation Enforcer<br/>+ Grounding Check]
+    H --> I[ Citation Enforcer<br/>+ Grounding Check]
     I --> J[ Tracer + Cache Store]
     J --> K([ Answer + Sources])
 
@@ -100,12 +99,12 @@ flowchart TD
 
 | Component | Responsibility |
 |---|---|
-|  Guardrails | Reject oversized, PII-containing or injection-like input; rate limit. |
-|  Cache | Skip retrieval and generation for repeated questions. |
+| Guardrails | Reject oversized, PII-containing or injection-like input; rate limit. |
+| Cache | Skip retrieval and generation for repeated questions. |
 |  Normalization | Arabic text normalization that keeps the original text and never rewrites dialect words. |
 |  Retrieval | Embeds the query and fetches the top-K passages from Qdrant. |
 |  Scope gate | Refuses when retrieval distance shows the data cannot support an answer. |
-|  Generation | Answers only from the given sources and cites `[S1]`. |
+| Generation | Answers only from the given sources and cites `[S1]`. |
 |  Citation enforcer | Maps `S1..Sn` back to real passage IDs and removes invented citations. |
 |  Tracer | Logs latency, tokens and retrieved IDs for monitoring. |
 
@@ -130,7 +129,7 @@ flowchart TD
 
 ---
 
-## Project Structure
+##  Project Structure
 
 <details>
 <summary><b>Click to expand the project tree</b></summary>
@@ -181,7 +180,7 @@ arabic-document-intelligence/
 
 ###  Preprocessing
 
-- Unicode and encoding repair, plus a diagnostic for mojibake such as `Ø§Ù…` (`scripts/check_encoding.py`)
+-  Unicode and encoding repair, plus a diagnostic for mojibake such as `Ø§Ù…` (`scripts/check_encoding.py`)
 -  Normalization that keeps the original text and records its config version
 -  Deduplication by `passage_id`; conflicting texts are reported, not hidden
 -  Deep index validation: revision, preprocessing version, model, content hash, stored text vs. original, and a self-retrieval check
@@ -197,10 +196,10 @@ arabic-document-intelligence/
 ![Docker](https://img.shields.io/badge/Docker_Desktop-required-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![LLM](https://img.shields.io/badge/OpenAI--compatible_API_key-required-412991?style=flat-square)
 
-###  Clone and install
+### Clone and install
 
 ```bash
-git clone https://github.com/<your-username>/arabic-document-intelligence.git
+git clone https://github.com/FadyThabet12/Dalil.git
 cd arabic-document-intelligence
 python -m venv .venv
 ```
@@ -208,7 +207,7 @@ python -m venv .venv
 <table>
 <tr>
 <td><b>🪟 Windows</b></td>
-<td><b> Linux /  macOS</b></td>
+<td><b> Linux / macOS</b></td>
 </tr>
 <tr>
 <td>
@@ -266,7 +265,7 @@ cp .env.example .env
 > [!IMPORTANT]
 > Edit `.env`: set `DATASET_REVISION`, `POSTGRES_PASSWORD` and the LLM variables (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`). Put the same SHA in `params.yaml`.
 
-###  Start the databases
+### Start the databases
 
 ```bash
 docker compose config
@@ -327,7 +326,7 @@ See `.env.example` for the full list.
 
 ---
 
-##  API Reference
+## 🔌 API Reference
 
 ### `GET /api/v1/ready`
 
@@ -407,13 +406,13 @@ Each run also writes a `_failures.jsonl` file with the gold passage's rank, whic
 
 ```mermaid
 flowchart LR
-    PR([Pull Request]) --> CI[ CI<br/>lint · tests · secret scan]
+    PR([Pull Request]) --> CI[🧪 CI<br/>lint · tests · secret scan]
     CI --> M[Merge to main]
-    M --> T[ Tag vX.Y.Z]
-    T --> B[ Build + scan images]
-    B --> S[ Staging<br/>/ready check]
-    S --> A{ Manual approval}
-    A --> P([ Production])
+    M --> T[🏷️ Tag vX.Y.Z]
+    T --> B[🐳 Build + scan images]
+    B --> S[🟡 Staging<br/>/ready check]
+    S --> A{👤 Manual approval}
+    A --> P([🟢 Production])
     P -. rollback workflow .-> S
 ```
 
@@ -499,6 +498,7 @@ The unit tests use synthetic data and need no network, Qdrant or LLM. Integratio
 - [ ] Qdrant snapshots, PostgreSQL backups and Prometheus alerts
 
 ---
+
 
 
 <div align="center">
