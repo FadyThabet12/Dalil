@@ -30,65 +30,65 @@
 
 There is **no login and no upload**. If the question is outside the data, the assistant says so instead of guessing, and **no LLM call is made** in that case.
 
-> 🎓 Graduation project, Level 2 Summer Training (RAG track).
+
 
 ## 📑 Table of Contents
 
-- [✨ Key Features](#-key-features)
-- [🏗️ System Architecture](#️-system-architecture)
-- [🧰 Technology Stack](#-technology-stack)
-- [📁 Project Structure](#-project-structure)
-- [🗂️ Dataset & Preprocessing](#️-dataset--preprocessing)
-- [🚀 Installation & Setup](#-installation--setup)
-- [⚙️ Environment Variables](#️-environment-variables)
-- [🔌 API Reference](#-api-reference)
-- [📊 Evaluation](#-evaluation)
-- [🔁 MLOps & CI/CD](#-mlops--cicd)
-- [🔒 Security & Reliability](#-security--reliability)
-- [🧪 Testing](#-testing)
-- [🧠 Design Decisions](#-design-decisions)
-- [⚠️ Known Limitations](#️-known-limitations)
-- [🔮 Future Improvements](#-future-improvements)
-- [👥 Team](#-team)
+- [Key Features](#-key-features)
+- [ System Architecture](-system-architecture)
+- [Technology Stack](#-technology-stack)
+- [ Project Structure](#-project-structure)
+- [ Dataset & Preprocessing](-dataset--preprocessing)
+- [ Installation & Setup](#-installation--setup)
+- [ Environment Variables](-environment-variables)
+- [ API Reference](#-api-reference)
+- [ Evaluation](#-evaluation)
+- [ MLOps & CI/CD](#-mlops--cicd)
+- [ Security & Reliability](#-security--reliability)
+- [ Testing](#-testing)
+- [ Design Decisions](#-design-decisions)
+- [ Known Limitations](-known-limitations)
+- [ Future Improvements](#-future-improvements)
+
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 | | Feature | Description |
 |---|---|---|
 | 🇸🇦 | **Arabic & Dialect Questions** | Ask in MSA or dialect; queries are normalized the same way as the indexed passages. |
-| 🌈 | **Simple Colorful UI** | One Arabic RTL page: type a question, read the answer and sources. No sign-in. |
-| 🔎 | **Dense Retrieval** | Multilingual embeddings searched in Qdrant (cosine distance). |
-| 🔀 | **Hybrid Option** | BM25 + Reciprocal Rank Fusion, enabled only when experiments show it helps. |
-| 🛑 | **Out-of-Scope Gate** | If the best passage is too far away, the answer is "this is outside my data", with no LLM call. |
-| 📚 | **Source Panel** | Click `S1`, `S2`… to see the exact passage behind each citation. |
-| ✅ | **Citation Enforcement** | Sources are given to the model as aliases `S1..Sn`; unknown markers are stripped. |
-| 🧱 | **Grounding Check** | An answer with no valid citation is replaced by the insufficient-evidence message. |
-| 🛡️ | **Guardrails** | Length, PII and prompt-injection checks plus rate limiting. |
-| ⚡ | **Answer Cache** | Repeated questions return instantly without calling the LLM. |
-| 🔭 | **Tracer** | Latency, token usage and retrieved passage IDs logged per request. |
-| 🧪 | **Quality Gate** | A new index goes live only if it passes validation and beats the baseline. |
+|  | **Simple Colorful UI** | One Arabic RTL page: type a question, read the answer and sources. No sign-in. |
+|  | **Dense Retrieval** | Multilingual embeddings searched in Qdrant (cosine distance). |
+|  | **Hybrid Option** | BM25 + Reciprocal Rank Fusion, enabled only when experiments show it helps. |
+|  | **Out-of-Scope Gate** | If the best passage is too far away, the answer is "this is outside my data", with no LLM call. |
+|  | **Source Panel** | Click `S1`, `S2`… to see the exact passage behind each citation. |
+|  | **Citation Enforcement** | Sources are given to the model as aliases `S1..Sn`; unknown markers are stripped. |
+|  | **Grounding Check** | An answer with no valid citation is replaced by the insufficient-evidence message. |
+|  | **Guardrails** | Length, PII and prompt-injection checks plus rate limiting. |
+|  | **Answer Cache** | Repeated questions return instantly without calling the LLM. |
+|  | **Tracer** | Latency, token usage and retrieved passage IDs logged per request. |
+|  | **Quality Gate** | A new index goes live only if it passes validation and beats the baseline. |
 
 ---
 
 
 
-## 🏗️ System Architecture
+##  System Architecture
 
 ```mermaid
 flowchart TD
-    A([🧑 Arabic Question]) --> B[🛡️ Guardrails<br/>length · PII · injection · rate limit]
-    B --> C{⚡ Cache hit?}
-    C -- yes --> Z([💬 Cached Answer])
-    C -- no --> D[🧹 Normalize Query<br/>same as indexed passages]
-    D --> E[🧠 Embed + Retrieve<br/>Qdrant top-K]
-    E --> F{🛑 Best passage<br/>close enough?}
-    F -- no --> G([🚫 Outside my data<br/>no LLM call])
-    F -- yes --> H[🤖 LLM Generation<br/>sources as S1..Sn]
-    H --> I[✅ Citation Enforcer<br/>+ Grounding Check]
-    I --> J[🔭 Tracer + Cache Store]
-    J --> K([💬 Answer + Sources])
+    A([ Arabic Question]) --> B[ Guardrails<br/>length · PII · injection · rate limit]
+    B --> C{ Cache hit?}
+    C -- yes --> Z([Cached Answer])
+    C -- no --> D[ Normalize Query<br/>same as indexed passages]
+    D --> E[ Embed + Retrieve<br/>Qdrant top-K]
+    E --> F{ Best passage<br/>close enough?}
+    F -- no --> G([ Outside my data<br/>no LLM call])
+    F -- yes --> H[ LLM Generation<br/>sources as S1..Sn]
+    H --> I[Citation Enforcer<br/>+ Grounding Check]
+    I --> J[ Tracer + Cache Store]
+    J --> K([ Answer + Sources])
 
     style A fill:#1f6feb,stroke:#58a6ff,color:#fff
     style G fill:#bf8700,stroke:#f2cc60,color:#fff
@@ -100,18 +100,18 @@ flowchart TD
 
 | Component | Responsibility |
 |---|---|
-| 🛡️ Guardrails | Reject oversized, PII-containing or injection-like input; rate limit. |
-| ⚡ Cache | Skip retrieval and generation for repeated questions. |
-| 🧹 Normalization | Arabic text normalization that keeps the original text and never rewrites dialect words. |
-| 🧠 Retrieval | Embeds the query and fetches the top-K passages from Qdrant. |
-| 🛑 Scope gate | Refuses when retrieval distance shows the data cannot support an answer. |
-| 🤖 Generation | Answers only from the given sources and cites `[S1]`. |
-| ✅ Citation enforcer | Maps `S1..Sn` back to real passage IDs and removes invented citations. |
-| 🔭 Tracer | Logs latency, tokens and retrieved IDs for monitoring. |
+|  Guardrails | Reject oversized, PII-containing or injection-like input; rate limit. |
+|  Cache | Skip retrieval and generation for repeated questions. |
+|  Normalization | Arabic text normalization that keeps the original text and never rewrites dialect words. |
+|  Retrieval | Embeds the query and fetches the top-K passages from Qdrant. |
+|  Scope gate | Refuses when retrieval distance shows the data cannot support an answer. |
+|  Generation | Answers only from the given sources and cites `[S1]`. |
+|  Citation enforcer | Maps `S1..Sn` back to real passage IDs and removes invented citations. |
+|  Tracer | Logs latency, tokens and retrieved IDs for monitoring. |
 
 ---
 
-## 🧰 Technology Stack
+##  Technology Stack
 
 <div align="center">
 
@@ -130,7 +130,7 @@ flowchart TD
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 <details>
 <summary><b>Click to expand the project tree</b></summary>
@@ -167,11 +167,11 @@ arabic-document-intelligence/
 
 ---
 
-## 🗂️ Dataset & Preprocessing
+##  Dataset & Preprocessing
 
 **Dataset:** ArabicRAGB, an Arabic RAG benchmark covering five dialects with about 13K records (train 10,530 · test 2,633), pinned by Hugging Face commit SHA.
 
-| ⚠️ Property | What it means for this project |
+|  Property | What it means for this project |
 |---|---|
 | **Synthetic relevance** | A query's relevant passage is its own `passage_id`. There are no human judgments, and multi-hop queries point to one passage only. |
 | **Precision ceiling** | Precision@K can never exceed 1/K (0.20 at K=5), so Recall and MRR are the main metrics. |
@@ -179,16 +179,16 @@ arabic-document-intelligence/
 | **No dev split** | A deterministic dev subset is carved from train. The test split is only used for the final run (`--final`). |
 | **Corpus choice** | Passages from train and test are indexed (`corpus_splits`); evaluation uses test queries only. |
 
-### 🧹 Preprocessing
+###  Preprocessing
 
-- ✅ Unicode and encoding repair, plus a diagnostic for mojibake such as `Ø§Ù…` (`scripts/check_encoding.py`)
-- ✅ Normalization that keeps the original text and records its config version
-- ✅ Deduplication by `passage_id`; conflicting texts are reported, not hidden
-- ✅ Deep index validation: revision, preprocessing version, model, content hash, stored text vs. original, and a self-retrieval check
+- Unicode and encoding repair, plus a diagnostic for mojibake such as `Ø§Ù…` (`scripts/check_encoding.py`)
+-  Normalization that keeps the original text and records its config version
+-  Deduplication by `passage_id`; conflicting texts are reported, not hidden
+-  Deep index validation: revision, preprocessing version, model, content hash, stored text vs. original, and a self-retrieval check
 
 ---
 
-## 🚀 Installation & Setup
+##  Installation & Setup
 
 ### Prerequisites
 
@@ -197,7 +197,7 @@ arabic-document-intelligence/
 ![Docker](https://img.shields.io/badge/Docker_Desktop-required-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![LLM](https://img.shields.io/badge/OpenAI--compatible_API_key-required-412991?style=flat-square)
 
-### 1️⃣ Clone and install
+###  Clone and install
 
 ```bash
 git clone https://github.com/<your-username>/arabic-document-intelligence.git
@@ -208,7 +208,7 @@ python -m venv .venv
 <table>
 <tr>
 <td><b>🪟 Windows</b></td>
-<td><b>🐧 Linux / 🍎 macOS</b></td>
+<td><b> Linux /  macOS</b></td>
 </tr>
 <tr>
 <td>
@@ -230,7 +230,7 @@ pip install -e ".[ml,backend,dev]"
 </tr>
 </table>
 
-### 2️⃣ Inspect the dataset and pin the revision
+### Inspect the dataset and pin the revision
 
 ```bash
 python scripts/inspect_dataset.py
@@ -238,12 +238,12 @@ python scripts/inspect_dataset.py
 
 Copy the printed **commit SHA** and check the license.
 
-### 3️⃣ Configure
+###  Configure
 
 <table>
 <tr>
 <td><b>🪟 Windows</b></td>
-<td><b>🐧 Linux / 🍎 macOS</b></td>
+<td><b> Linux /  macOS</b></td>
 </tr>
 <tr>
 <td>
@@ -266,14 +266,14 @@ cp .env.example .env
 > [!IMPORTANT]
 > Edit `.env`: set `DATASET_REVISION`, `POSTGRES_PASSWORD` and the LLM variables (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`). Put the same SHA in `params.yaml`.
 
-### 4️⃣ Start the databases
+###  Start the databases
 
 ```bash
 docker compose config
 docker compose up -d postgres qdrant
 ```
 
-### 5️⃣ Build and index the corpus (once)
+###  Build and index the corpus (once)
 
 ```bash
 docker compose --profile init run --rm indexer
@@ -281,7 +281,7 @@ docker compose --profile init run --rm indexer
 
 This downloads the pinned dataset, cleans and embeds the passages, stores them in Qdrant and writes `data/processed/index_manifest.json`. The first run is slow because the embedding model is downloaded.
 
-### 6️⃣ Run backend and frontend
+###  Run backend and frontend
 
 ```bash
 docker compose up --build -d backend frontend
@@ -292,9 +292,9 @@ curl http://localhost:8000/api/v1/ready
 
 | Service | URL |
 |---|---|
-| 🌐 Web app | `http://localhost:8080` |
-| 🔌 Backend API | `http://localhost:8000` |
-| 📖 Swagger docs | `http://localhost:8000/docs` |
+|  Web app | `http://localhost:8080` |
+|  Backend API | `http://localhost:8000` |
+|  Swagger docs | `http://localhost:8000/docs` |
 
 <details>
 <summary><b>Frontend development without Docker</b></summary>
@@ -312,7 +312,7 @@ The dev server proxies `/api` to `localhost:8000`, so the backend must be runnin
 
 ---
 
-## ⚙️ Environment Variables
+##  Environment Variables
 
 | Variable | Meaning |
 |---|---|
@@ -327,7 +327,7 @@ See `.env.example` for the full list.
 
 ---
 
-## 🔌 API Reference
+##  API Reference
 
 ### `GET /api/v1/ready`
 
@@ -355,7 +355,7 @@ When the data does not contain the answer: the out-of-scope message, `"sources":
 
 ---
 
-## 📊 Evaluation
+##  Evaluation
 
 > [!NOTE]
 > **No measured results yet.** Every number below must come from a real run on ArabicRAGB. Nothing is reported until then.
@@ -403,17 +403,17 @@ Each run also writes a `_failures.jsonl` file with the gold passage's rank, whic
 
 ---
 
-## 🔁 MLOps & CI/CD
+##  MLOps & CI/CD
 
 ```mermaid
 flowchart LR
-    PR([Pull Request]) --> CI[🧪 CI<br/>lint · tests · secret scan]
+    PR([Pull Request]) --> CI[ CI<br/>lint · tests · secret scan]
     CI --> M[Merge to main]
-    M --> T[🏷️ Tag vX.Y.Z]
-    T --> B[🐳 Build + scan images]
-    B --> S[🟡 Staging<br/>/ready check]
-    S --> A{👤 Manual approval}
-    A --> P([🟢 Production])
+    M --> T[ Tag vX.Y.Z]
+    T --> B[ Build + scan images]
+    B --> S[ Staging<br/>/ready check]
+    S --> A{ Manual approval}
+    A --> P([ Production])
     P -. rollback workflow .-> S
 ```
 
@@ -437,9 +437,9 @@ git tag v0.1.0 && git push origin v0.1.0
 
 ---
 
-## 🔒 Security & Reliability
+##  Security & Reliability
 
-| 🛡️ Mechanism | Details |
+|  Mechanism | Details |
 |---|---|
 | **No accounts, no uploads** | The app exposes only question answering over the fixed dataset. |
 | **Guardrails** | Input length, PII and prompt-injection checks before any retrieval. |
@@ -452,7 +452,7 @@ git tag v0.1.0 && git push origin v0.1.0
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ```bash
 python -m unittest discover -s tests -t .
@@ -464,18 +464,18 @@ The unit tests use synthetic data and need no network, Qdrant or LLM. Integratio
 
 ---
 
-## 🧠 Design Decisions
+##  Design Decisions
 
-- 📄 Only **passages** are indexed; evaluation questions are kept out of the index to reduce leakage.
-- 🧹 The query is normalized exactly like the indexed passages, so dialect queries with diacritics are not penalized.
-- 🏷️ The LLM sees `S1..Sn`, never raw IDs, so citations can be verified and invented ones removed.
-- 🛑 The out-of-scope gate runs **before** generation, which saves cost and prevents hallucinated answers.
-- 🧪 Hybrid retrieval and the reranker are added only if an experiment shows a gain.
-- 🔒 The test split is untouched until one final run with `--final`.
+-  Only **passages** are indexed; evaluation questions are kept out of the index to reduce leakage.
+-  The query is normalized exactly like the indexed passages, so dialect queries with diacritics are not penalized.
+-  The LLM sees `S1..Sn`, never raw IDs, so citations can be verified and invented ones removed.
+-  The out-of-scope gate runs **before** generation, which saves cost and prevents hallucinated answers.
+-  Hybrid retrieval and the reranker are added only if an experiment shows a gain.
+-  The test split is untouched until one final run with `--final`.
 
 ---
 
-## ⚠️ Known Limitations
+##  Known Limitations
 
 - Relevance labels are synthetic, so retrieval metrics only approximate real quality.
 - Dialects, especially Maghrebi, are expected to be weaker; check the failure files per dialect.
@@ -487,7 +487,7 @@ The unit tests use synthetic data and need no network, Qdrant or LLM. Integratio
 
 ---
 
-## 🔮 Future Improvements
+##  Future Improvements
 
 - [ ] Run the full pipeline locally and fix first-run issues
 - [ ] Measure the baseline and set the quality-gate threshold
@@ -500,20 +500,12 @@ The unit tests use synthetic data and need no network, Qdrant or LLM. Integratio
 
 ---
 
-## 👥 Team
-
-| Member | Area |
-|---|---|
-| Member 1 | Dataset and Arabic preprocessing |
-| Member 2 | Embeddings and Qdrant |
-| Member 3 | Retrieval and context building |
-| Member 4 | Generation, citations and evaluation |
 
 <div align="center">
 
 [![GitHub](https://img.shields.io/badge/GitHub-<your--username>-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/<your-username>)
 
-⭐ **If you like this project, give it a star!** ⭐
+ **If you like this project, give it a star!** 
 
 **Built with Python, FastAPI, React, Qdrant and Arabic RAG.**
 
