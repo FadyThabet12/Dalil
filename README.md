@@ -26,7 +26,7 @@
 
 ---
 
-*Dalil** is an Arabic Document Intelligence Platform (ADIP) **Retrieval-Augmented Generation (RAG)** system. Open the page, ask a question in Arabic (Modern Standard or dialect), and get an answer **grounded in retrieved passages** from the fixed **ArabicRAGB** dataset, with the sources shown next to it.
+**Dalil** is an Arabic Document Intelligence Platform (ADIP) **Retrieval-Augmented Generation (RAG)** system. Open the page, ask a question in Arabic (Modern Standard or dialect), and get an answer **grounded in retrieved passages** from the fixed **ArabicRAGB** dataset, with the sources shown next to it.
 
 There is **no login and no upload**. If the question is outside the data, the assistant says so instead of guessing, and **no LLM call is made** in that case.
 
