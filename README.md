@@ -1,45 +1,74 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Dalil - Arabic RAG assistant" width="100%"/>
+<img src="docs/assets/logo.svg" width="120" height="120" alt="Dalil Logo"/>
+
+# 🧭 Dalil · دليل: Arabic Grounded RAG Assistant
 
 <a href="https://github.com/FadyThabet12/Dalil">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=58A6FF&center=true&vCenter=true&width=760&lines=Ask+in+Arabic.+Get+grounded+answers.;Hybrid+retrieval+on+the+ArabicRAGB+benchmark;Every+claim+is+cited+and+checked;Says+%22this+is+outside+my+data%22+instead+of+guessing" alt="Typing animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1200&color=00D9FF&center=true&vCenter=true&width=760&lines=Welcome+to+Dalil;Ask+in+Arabic.+Get+grounded+answers.;Hybrid+retrieval+on+the+ArabicRAGB+benchmark;Says+%22this+is+outside+my+data%22+instead+of+guessing" alt="Typing animation" />
 </a>
 
-<br/>
+<p>
+  <a href="https://github.com/FadyThabet12/Dalil"><img src="https://img.shields.io/badge/🔥Project-Page-00d9ff?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e"></a>
+  <a href="https://huggingface.co/datasets/HeshamHaroon/ArabicRAGB"><img src="https://img.shields.io/badge/📚Dataset-ArabicRAGB-ff6b6b?style=for-the-badge&logo=huggingface&logoColor=white&labelColor=1a1a2e"></a>
+  <a href="https://qdrant.tech"><img src="https://img.shields.io/badge/⚡Vector%20DB-Qdrant-4ecdc4?style=for-the-badge&logo=qdrant&logoColor=white&labelColor=1a1a2e"></a>
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=for-the-badge&logo=qdrant&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![DVC](https://img.shields.io/badge/DVC-13ADC7?style=for-the-badge&logo=dvc&logoColor=white)
-![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=for-the-badge&logo=mlflow&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+<p>
+  <img src="https://img.shields.io/github/stars/FadyThabet12/Dalil?color=00d9ff&style=for-the-badge&logo=star&logoColor=white&labelColor=1a1a2e"/>
+  <img src="https://img.shields.io/badge/🐍Python-3.11+-4ecdc4?style=for-the-badge&logo=python&logoColor=white&labelColor=1a1a2e">
+  <img src="https://img.shields.io/badge/Language-Arabic%20🇸🇦-ff6b6b?style=for-the-badge&labelColor=1a1a2e">
+  <img src="https://img.shields.io/badge/status-pre--evaluation-f59e0b?style=for-the-badge&labelColor=1a1a2e">
+</p>
 
-![Language](https://img.shields.io/badge/Language-Arabic%20%F0%9F%87%B8%F0%9F%87%A6-success?style=flat-square)
-![Status](https://img.shields.io/badge/status-pre--evaluation-orange?style=flat-square)
-![Last commit](https://img.shields.io/github/last-commit/FadyThabet12/Dalil?style=flat-square&color=58A6FF)
-![Repo size](https://img.shields.io/github/repo-size/FadyThabet12/Dalil?style=flat-square&color=3FB950)
+<p>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white">
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB">
+  <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img src="https://img.shields.io/badge/DVC-13ADC7?style=flat-square&logo=dvc&logoColor=white">
+  <img src="https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white">
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white">
+  <img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white">
+</p>
 
 <h3>دليل — اسأل بالعربية، واحصل على إجابة موثّقة بالمصادر</h3>
 
+<a href="#-quick-start">
+  <img src="https://img.shields.io/badge/Quick%20Start-Get%20Started%20Now-00d9ff?style=for-the-badge&logo=rocket&logoColor=white&labelColor=1a1a2e">
+</a>
+
 </div>
 
-**Dalil** (دليل, "guide") is an Arabic **Retrieval-Augmented Generation (RAG)** assistant. Open one page, ask a question in Modern Standard Arabic or a dialect, and get an answer **grounded in passages** from the fixed **ArabicRAGB** dataset, with the sources shown right next to it.
-
-There is **no login and no upload**. When the data cannot answer a question, Dalil says so instead of guessing.
-
 <img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+## 🎉 News
+
+- [X] [Now] 🧭 **Dalil is in pre-evaluation.** The code and unit tests exist, but retrieval and answer quality have **not** been measured on ArabicRAGB yet. See [`STATUS.md`](STATUS.md) for what is verified.
+- [X] 🚦 **Quality gates** are in place: a bad corpus fails the build, and a new index goes live only after validation, with one-step rollback.
+- [X] 🛡️ **Guardrails, answer cache and tracer** are wired into the request pipeline.
+- [X] 🧪 **Grounding check** removes sentences that the cited passages do not support.
+- [X] 🎨 **No-login Arabic RTL web page** with light/dark theme and real example questions.
+- [ ] 📈 Measured baseline and embedder comparison (next).
+
+---
+
+## 🌟 System Overview
+
+*Grounded Arabic Question Answering*
+
+Arabic RAG systems often **answer confidently from nothing**: the retriever finds loosely related text, the model fills the gaps, and the user cannot tell what is true. Dialects, mixed diacritics and noisy web text make this worse.
+
+**Dalil** (دليل, "guide") is an Arabic **Retrieval-Augmented Generation (RAG)** assistant built to avoid that. You open one page, ask a question in Modern Standard Arabic or a dialect, and get an answer **grounded in passages** from the fixed **ArabicRAGB** dataset, with the sources shown next to it.
+
+There is **no login and no upload**. When the data cannot answer a question, Dalil says so and does **not** call the LLM.
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
 ### 💬 Ask
-One clean Arabic RTL page with a light/dark theme. Type a question or pick a real example. No account needed.
+One clean Arabic RTL page. Type a question or pick a real example. No account.
 
 </td>
 <td width="33%" valign="top">
@@ -57,58 +86,24 @@ Out-of-scope or unsupported questions get a clear refusal, not a made-up answer.
 </tr>
 </table>
 
-> [!NOTE]
-> **Pre-evaluation.** The code and unit tests exist, but **no retrieval or generation quality has been measured on ArabicRAGB yet**, and the Docker, CI and web-app paths have not been run end to end. Every number in this README's results table must come from a real run. Read [`STATUS.md`](STATUS.md) for exactly what is verified.
+### 🎯 Key Features
 
-## Table of Contents
+- **🇸🇦 Arabic and Dialect Questions** - Queries are normalized exactly like the indexed passages; dialect words are never rewritten
+- **🔎 Hybrid Retrieval** - Multilingual embeddings in Qdrant plus BM25, fused with Reciprocal Rank Fusion (`dense` mode is one setting away)
+- **🧭 Out-of-Scope Gate** - Weak semantic match and weak word overlap means "outside my data", with no LLM call; calibrated from data
+- **📎 Citation Enforcement** - The model sees sources as `S1..Sn`; unknown markers are stripped; an answer with no valid citation is refused
+- **🧪 Grounding Check** - Each sentence must be supported by the passages it cites, and every number must occur in them
+- **🛡️ Guardrails** - PII masking, prompt-injection blocking, per-IP rate limiting
+- **⚡ Answer Cache and 🔭 Tracer** - Instant repeated answers; per-request latency, tokens and cost (question text is never logged)
+- **🚦 Quality Gates** - Corpus data gate, index validation, evaluation quality gate and alias-based rollback
 
-- [Key Features](#key-features)
-- [How It Works](#how-it-works)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Dataset and Preprocessing](#dataset-and-preprocessing)
-- [Quick Start](#quick-start)
-- [Configuration](#configuration)
-- [Calibrate the Out-of-Scope Gate](#calibrate-the-out-of-scope-gate)
-- [API Reference](#api-reference)
-- [Evaluation](#evaluation)
-- [MLOps and CI/CD](#mlops-and-cicd)
-- [Security and Reliability](#security-and-reliability)
-- [Testing](#testing)
-- [Design Decisions](#design-decisions)
-- [Known Limitations](#known-limitations)
-- [Roadmap](#roadmap)
-- [Acknowledgments](#acknowledgments)
+---
 
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
+## 🏗️ Algorithm & Architecture
 
-## Key Features
+### Core Algorithm
 
-| | Feature | What it does |
-|---|---|---|
-| 🇸🇦 | **Arabic and dialect questions** | Queries are normalized exactly like the indexed passages. Dialect words are never rewritten. |
-| 🎨 | **Clean RTL UI** | One light page (blue / turquoise / gold) with dark mode, no sign-in, answer statuses, real example questions, optional browser dictation, three display modes (verified / source analysis / quick summary), responsive down to 320 px. |
-| 🔎 | **Hybrid retrieval** | Multilingual embeddings in Qdrant plus BM25, fused with Reciprocal Rank Fusion. `dense` mode is one setting away. |
-| 🧭 | **Out-of-scope gate** | Weak semantic match and weak word overlap means "this is outside my data", with **no LLM call**. Calibrated from data. |
-| 📎 | **Citation enforcement** | The model sees sources as `S1..Sn`; unknown markers are stripped; an answer with no valid citation is refused. |
-| 🧪 | **Grounding check** | Each sentence must be supported by the passages it cites, and every number must occur in them. Unsupported sentences are removed. |
-| 🛡️ | **Guardrails** | PII (emails, phones, national IDs, cards) is masked; prompt-injection attempts are blocked; per-IP rate limiting. |
-| ⚡ | **Answer cache** | Repeated questions return instantly. The key includes index, prompt and policy versions. |
-| 🔭 | **Tracer and cost** | Per-request spans, token usage and cost. Question text is never logged. |
-| 🚦 | **Quality gates** | A bad corpus fails the build; a new index goes live only after validation and a quality gate, with one-step rollback. |
-
-### Answer statuses
-
-| Status | Meaning | Sources shown |
-|---|---|---|
-| ![answered](https://img.shields.io/badge/answered-10b981?style=flat-square) | Answer supported by cited passages | yes |
-| ![out_of_scope](https://img.shields.io/badge/out__of__scope-f59e0b?style=flat-square) | The data cannot answer this question | no |
-| ![insufficient](https://img.shields.io/badge/insufficient__evidence-f97316?style=flat-square) | An answer was attempted but could not be verified | no |
-| ![unsafe](https://img.shields.io/badge/unsafe-f43f5e?style=flat-square) | Prompt-injection style request, not processed | no |
-
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
-
-## How It Works
+**Dalil** implements a **multi-stage grounded pipeline**: every request is checked on the way in, retrieved against a validated index, gated for relevance, answered under strict citation rules, and verified before it reaches the user.
 
 ```mermaid
 flowchart TD
@@ -131,95 +126,9 @@ flowchart TD
     style F fill:#7c3aed,stroke:#c4b5fd,color:#fff
 ```
 
-| Component | Responsibility | Code |
-|---|---|---|
-| Guardrails | Mask PII, block injection, validate length | `ai/guardrails/` |
-| Cache | Skip retrieval and generation for repeated questions | `ai/orchestration/cache.py` |
-| Normalization | Arabic normalization that keeps the original text and dialect vocabulary | `ai/preprocessing/` |
-| Retrieval | Dense search in Qdrant, BM25, RRF fusion, optional cross-encoder rerank | `ai/retrieval/`, `ai/reranking/` |
-| Scope gate | Refuse when relevance shows the data cannot support an answer | `ai/orchestration/rag.py` |
-| Generation | Strict Arabic prompt (`rag-ar-v2`), swappable OpenAI-compatible LLM | `ai/prompts/`, `ai/generation/llm.py` |
-| Citation and grounding | Map `S#` to real passage ids, strip invented ones, remove unsupported sentences | `ai/generation/` |
-| Tracer | Latency, tokens and cost per request | `ai/observability/` |
+### 1. Corpus Preparation Stage
 
-The architecture follows the C4 diagrams of this project; the box-by-box mapping is in [`docs/architecture/c4-mapping.md`](docs/architecture/c4-mapping.md), and the seven hallucination defences are explained in [`docs/hallucination-and-scope.md`](docs/hallucination-and-scope.md).
-
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
-
-## Technology Stack
-
-<div align="center">
-<img src="https://skillicons.dev/icons?i=python,fastapi,react,tailwind,docker,git,github,githubactions,prometheus,grafana&perline=10" alt="Tech stack icons"/>
-</div>
-
-| Layer | Technologies |
-|---|---|
-| **Backend** | Python, FastAPI, Uvicorn. Stateless: no database, no accounts |
-| **Frontend** | React, TypeScript, Vite, Tailwind CSS (Arabic RTL, single page) |
-| **Retrieval and AI** | `paraphrase-multilingual-MiniLM-L12-v2` (default embedder), BGE-M3 and e5 (to be compared), BM25 + RRF, optional cross-encoder reranker, any OpenAI-compatible LLM |
-| **Data and infra** | Qdrant, Docker, Docker Compose |
-| **MLOps** | DVC, MLflow, GitHub Actions, Prometheus, Grafana |
-| **Testing** | `unittest` (core and backend services), Vitest (frontend) |
-
-> The earlier accounts mode (login, conversations, PostgreSQL) is preserved in `backend/app/legacy_main.py` and is **not** served by default.
-
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
-
-## Project Structure
-
-<details>
-<summary><b>Click to expand the project tree</b></summary>
-
-```text
-Dalil/
-├── ai/                          # framework-free RAG core (standard library only)
-│   ├── dataset/                 # schema, validation, passage preparation, dev/test split policy
-│   ├── preprocessing/           # Arabic normalization + corpus cleaning (HTML, wiki, refs, control chars)
-│   ├── embeddings/              # embedder interface, sentence-transformers wrapper
-│   ├── retrieval/               # Qdrant and NumPy stores, dense retriever, BM25, hybrid (RRF)
-│   ├── reranking/               # optional cross-encoder
-│   ├── context/                 # duplicate removal and context budget
-│   ├── prompts/                 # Arabic prompt v2, injection handling
-│   ├── generation/              # LLM adapter, citation validator, grounding check
-│   ├── guardrails/              # PII masking, injection blocking
-│   ├── observability/           # tracer, cost estimate
-│   ├── orchestration/           # RAG orchestrator, cache, policy config, engine factory
-│   ├── evaluation/              # metrics, golden set, calibration, quality gate
-│   └── pipeline/                # corpus build + data gate, indexing, index promotion
-│
-├── backend/app/                 # public FastAPI app (main, public_app, public_service)
-├── frontend/                    # React + Tailwind RTL single-page UI
-├── scripts/                     # inspect_dataset, build_corpus, index_corpus, evaluate_retrieval,
-│                                # evaluate_rag, calibrate_scope, make_golden_set, promote_index, check_encoding
-├── mlops/                       # baselines, reports, experiment tracking
-├── deployment/                  # production compose override, Prometheus alerts, Grafana
-├── data/                        # processed corpus (generated), evaluation sets
-├── docs/                        # architecture, MLOps, security review, weaknesses, assets
-├── tests/  backend/tests/       # unit tests on synthetic data
-│
-├── params.yaml  dvc.yaml  docker-compose.yml  pyproject.toml  .env.example
-└── README.md
-```
-
-</details>
-
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
-
-## Dataset and Preprocessing
-
-**Dataset:** [ArabicRAGB](https://huggingface.co/datasets/HeshamHaroon/ArabicRAGB), an Arabic RAG benchmark with five dialects and 13,163 query-passage records (train 10,530, test 2,633), pinned to commit `9427b6c04c6bb8c85e45cb32071cf6a7978280d2`. Those records reference **3,500 unique passages in train and 1,980 in test**; most passages serve several queries.
-
-| Property | What it means here |
-|---|---|
-| **Synthetic relevance** | A query's relevant passage is its own `passage_id`. There are no human judgments, and multi-hop queries point to one passage only. |
-| **Precision ceiling** | With one relevant passage, Precision@K can never exceed 1/K. Recall and MRR are the primary metrics. |
-| **No page numbers** | The data has none, so the UI never shows any. |
-| **No dev split** | A deterministic dev subset is carved from train. The test split is used once, at the end (`--final`). |
-| **Corpus choice** | Passages from train and test are indexed; evaluation queries come from the chosen split only. |
-
-### Preprocessing
-
-Every passage keeps **three versions**:
+Passages are cleaned and validated **before** they are embedded. Every passage keeps three versions:
 
 | Version | Used for |
 |---|---|
@@ -227,15 +136,59 @@ Every passage keeps **three versions**:
 | `clean_text` | HTML, wiki markup, reference markers `[1]`, control characters and mojibake removed; diacritics and dialect words untouched. Shown to users and the LLM. |
 | `normalized_text` | `clean_text` without URLs/emails, then Arabic normalization. This is what gets embedded. |
 
-- Passages that are empty or too short are excluded from the index and listed in `excluded.jsonl`; low-Arabic-ratio passages are only flagged.
-- Evaluation queries are **never** dropped; queries whose gold passage was excluded are counted in the report.
-- A **data gate** fails the build when too many passages are excluded or conflicting.
-- Each passage records its preprocessing version, so a changed config is detectable.
-- `scripts/check_encoding.py` diagnoses mojibake such as `Ø§Ù…` (display problem vs. stored data).
+**Key Components:**
 
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
+- **🧹 Cleaning rules** - Remove noise without changing meaning or dialect vocabulary (`ai/preprocessing/`)
+- **🚧 Data gate** - Fails the build when too many passages are excluded or conflicting; excluded passages are listed in `excluded.jsonl`
+- **🔖 Versioning** - Each passage records its preprocessing version, so a changed config is detectable
+- **🔬 Encoding diagnostic** - `scripts/check_encoding.py` separates display problems from stored mojibake such as `Ø§Ù…`
 
-## Quick Start
+### 2. Query Processing and Guardrails Stage
+
+- **🛡️ PII masking** - Emails, phones, national IDs and cards are masked before retrieval, the LLM, the cache key and logs
+- **🚫 Injection blocking** - Prompt-injection style requests get the `unsafe` status and are not processed
+- **⏱️ Rate limiting** - Per client IP, with length limits on the question
+- **⚡ Cache lookup** - The key includes index, prompt and policy versions, so stale answers are never served after a change
+- **🧹 Query normalization** - The same normalization used for the indexed passages, so dialect queries with diacritics are not penalized
+
+### 3. Retrieval and Scope Gate Stage
+
+- **🔎 Dense search** - Multilingual embeddings searched in Qdrant (cosine distance)
+- **🔤 BM25** - Keyword scoring, optionally with stemming
+- **🔀 RRF fusion** - Reciprocal Rank Fusion merges the dense and BM25 rankings
+- **🎯 Optional reranker** - A cross-encoder, kept only if an experiment shows a gain
+- **🧭 Scope gate** - If the best passage is not relevant enough, Dalil answers "outside my data" and stops. The threshold is **calibrated from data**, never guessed
+
+### 4. Grounded Generation Stage
+
+- **🤖 Strict Arabic prompt** (`rag-ar-v2`) with passages escaped inside delimiters and treated as untrusted
+- **🏷️ Aliases `S1..Sn`** - The model never sees raw passage ids
+- **📎 Citation enforcer** - Maps `S#` back to real passage ids, strips invented ones, and refuses an answer with no valid citation
+- **🧪 Grounding check** - Removes sentences not supported by their cited passages, and numbers that do not occur in them
+- **🔌 Swappable LLM** - Any OpenAI-compatible provider
+
+### 5. Observability and Release Stage
+
+- **🔭 Tracer** - Per-request spans, tokens and cost
+- **📊 Metrics** - Prometheus endpoint and Grafana dashboard
+- **🚦 Index promotion** - A new Qdrant collection goes live only after deep validation and a quality gate; rollback is one alias change
+
+### Answer statuses
+
+| Status | Meaning | Sources shown |
+|---|---|---|
+| ![answered](https://img.shields.io/badge/answered-10b981?style=flat-square) | Answer supported by cited passages | yes |
+| ![out_of_scope](https://img.shields.io/badge/out__of__scope-f59e0b?style=flat-square) | The data cannot answer this question | no |
+| ![insufficient](https://img.shields.io/badge/insufficient__evidence-f97316?style=flat-square) | An answer was attempted but could not be verified | no |
+| ![unsafe](https://img.shields.io/badge/unsafe-f43f5e?style=flat-square) | Prompt-injection style request, not processed | no |
+
+---
+
+## 🚀 Quick Start
+
+*Initialize Your Arabic RAG*
+
+### Installation
 
 **Prerequisites:** Python 3.11+, Node.js 22, Docker Desktop, and an OpenAI-compatible LLM API key.
 
@@ -269,7 +222,15 @@ cp .env.example .env
 </tr>
 </table>
 
-**1. Pin the dataset revision** and check its license:
+#### Optional Dependencies
+
+- **`[ml]`** - Embedding model, BM25 and evaluation tools (sentence-transformers and friends)
+- **`[public]`** - FastAPI app and Qdrant client
+- **`[dev]`** - Tests and lint (`pytest`, `ruff`)
+
+### Usage Examples
+
+#### 1. Pin the dataset revision
 
 ```bash
 python scripts/inspect_dataset.py
@@ -278,7 +239,7 @@ python scripts/inspect_dataset.py
 > [!IMPORTANT]
 > Edit `.env`: set `DATASET_REVISION` (the printed SHA), `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`. Put the same SHA in `params.yaml`.
 
-**2. Start Qdrant and build the corpus index (once per dataset revision):**
+#### 2. Build the corpus index (once per dataset revision)
 
 ```bash
 docker compose config
@@ -288,86 +249,28 @@ docker compose --profile init run --rm indexer
 
 This downloads the pinned dataset, cleans and validates it (the data gate can stop the build), embeds the passages into Qdrant and writes `data/processed/index_manifest.json`. The first run is slow because the embedding model is downloaded.
 
-**3. Start the app:**
+#### 3. Run the app
 
 ```bash
 docker compose up --build -d backend frontend
 curl http://localhost:8000/api/v1/ready
 ```
 
-`"status": "ready"` means the index is available. If you get `not_ready`, the `checks` field says why.
-
 | Service | URL |
 |---|---|
-| Web app | `http://localhost:8080` |
-| Backend API | `http://localhost:8000` |
-| Swagger docs | `http://localhost:8000/docs` (disabled when `ENVIRONMENT=production`) |
+| 🌐 Web app | `http://localhost:8080` |
+| 🔌 Backend API | `http://localhost:8000` |
+| 📖 Swagger docs | `http://localhost:8000/docs` (disabled when `ENVIRONMENT=production`) |
 
-<details>
-<summary><b>Frontend development without Docker</b></summary>
+`"status": "ready"` means the index is available. If you get `not_ready`, the `checks` field says why.
 
-```bash
-cd frontend
-npm ci
-npm run typecheck && npm run lint && npm test
-npm run dev          # http://localhost:5173
-```
-
-The dev server proxies `/api` to `localhost:8000`, so the backend must be running.
-
-</details>
-
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
-
-## Configuration
-
-| Variable | Meaning |
-|---|---|
-| `DATASET_REVISION` | Pinned ArabicRAGB commit SHA |
-| `LLM_BASE_URL` · `LLM_API_KEY` · `LLM_MODEL` | OpenAI-compatible provider |
-| `LLM_PRICE_IN_PER_M` · `LLM_PRICE_OUT_PER_M` | USD per 1M tokens, for cost tracking |
-| `EMBEDDING_MODEL` | Default `paraphrase-multilingual-MiniLM-L12-v2` |
-| `QDRANT_URL` · `QDRANT_COLLECTION` | Vector store (production uses the alias `arabicragb_live`) |
-| `RETRIEVAL_MODE` | `hybrid` (default) or `dense`. Measure before trusting hybrid |
-| `TOP_K` | Passages given to the model |
-| `GROUNDING_MODE` · `MIN_SUPPORT` | `strict` (default) removes unsupported sentences; `flag` only reports; `off` |
-| `MIN_DENSE_SCORE` | Out-of-scope threshold; normally set by calibration, not by hand |
-| `CACHE_MAX_ITEMS` · `CACHE_TTL_S` | Answer cache size and lifetime |
-| `ENVIRONMENT` · `CORS_ORIGINS` · `METRICS_TOKEN` | `production` requires explicit origins and a metrics token |
-| `ASK_RATE_LIMIT_PER_MIN` · `TRUST_PROXY` | Per-IP limit; `TRUST_PROXY=1` only behind your own proxy |
-| `MLFLOW_TRACKING_URI` | e.g. `http://localhost:5000` |
-
-See [`.env.example`](.env.example) for the full list.
-
-## Calibrate the Out-of-Scope Gate
-
-The relevance threshold depends on the embedding model, so it is **calibrated from data, never guessed**. Until you do this the gate is **off** (`/ready` reports `scope_gate: uncalibrated`) and out-of-scope detection relies on the model's refusal plus the citation and grounding checks.
-
-```powershell
-# 1. review the starter list, remove anything the corpus CAN answer, extend to 30+ questions
-Copy-Item data\evaluation\unanswerable_starter.txt data\evaluation\unanswerable.txt
-
-# 2. calibrate (keeps 98% of known in-scope dev questions, reports how many out-of-scope ones are rejected)
-python scripts/calibrate_scope.py --embedder sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-```
-
-The result is written to `mlops/baselines/rag_config.json` and loaded by the backend at start-up. Re-run it after changing the embedding model or the corpus.
-
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
-
-## API Reference
-
-No authentication. Full list in [`docs/api/api.md`](docs/api/api.md).
-
-### `POST /api/v1/ask`
+#### 4. Ask a question through the API
 
 ```bash
 curl -X POST http://localhost:8000/api/v1/ask \
   -H "Content-Type: application/json" \
   -d '{"question": "..."}'
 ```
-
-Response shape (values are illustrative):
 
 ```json
 {
@@ -385,38 +288,190 @@ Response shape (values are illustrative):
 }
 ```
 
-`rank` equals the number in `[S#]`. For out-of-scope questions: `"status": "out_of_scope"`, a refusal message in `answer`, and `"sources": []`.
+`rank` equals the number in `[S#]`. For out-of-scope questions you get `"status": "out_of_scope"`, a refusal message, and `"sources": []`. (Values above are illustrative.)
 
 | Endpoint | Purpose |
 |---|---|
+| `POST /api/v1/ask` | Ask a question |
 | `GET /api/v1/examples` | Real in-scope example questions from the dev split |
 | `POST /api/v1/feedback` | Thumbs up/down, counted in metrics only |
-| `GET /api/v1/health` · `GET /api/v1/ready` | Liveness and readiness (index non-empty, scope-gate status) |
+| `GET /api/v1/health` · `GET /api/v1/ready` | Liveness and readiness |
 | `GET /metrics` | Prometheus, bearer `METRICS_TOKEN` |
 
-Errors use `{"error": {"code", "message"}}`: 422 invalid input, 429 rate-limited, 503 LLM unavailable.
+Errors use `{"error": {"code", "message"}}`: 422 invalid input, 429 rate-limited, 503 LLM unavailable. Full reference: [`docs/api/api.md`](docs/api/api.md).
 
-## Evaluation
+#### 5. Calibrate the out-of-scope gate
 
-> [!NOTE]
-> **No measured results yet.** Fill the table only from files in `mlops/reports/`.
+The relevance threshold depends on the embedding model, so it is **calibrated, never guessed**. Until you do this, the gate is **off** (`/ready` reports `scope_gate: uncalibrated`).
 
-Change **one thing at a time** and keep every report (runs are never overwritten):
+```powershell
+# review the starter list, remove anything the corpus CAN answer, extend to 30+ questions
+Copy-Item data\evaluation\unanswerable_starter.txt data\evaluation\unanswerable.txt
+
+# calibrate (keeps 98% of known in-scope dev questions, reports how many out-of-scope ones are rejected)
+python scripts/calibrate_scope.py --embedder sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+```
+
+The result is written to `mlops/baselines/rag_config.json` and loaded by the backend at start-up. Re-run it after changing the embedding model or the corpus.
+
+<details>
+<summary><b>Frontend development without Docker</b></summary>
 
 ```bash
-# 1. baseline on the dev split (old behaviour: raw query)
+cd frontend
+npm ci
+npm run typecheck && npm run lint && npm test
+npm run dev          # http://localhost:5173
+```
+
+The dev server proxies `/api` to `localhost:8000`, so the backend must be running.
+
+</details>
+
+---
+
+## 🛠️ Examples
+
+*Practical Scripts*
+
+The `scripts/` directory contains the runnable workflows:
+
+- **`inspect_dataset.py`**: Inspect ArabicRAGB and print the commit SHA and license
+- **`build_corpus.py`**: Clean, validate and prepare the corpus (with the data gate)
+- **`index_corpus.py`**: Embed passages and write them to Qdrant
+- **`evaluate_retrieval.py`**: Retrieval metrics (Recall, MRR, nDCG, Hit Rate) by dialect and complexity
+- **`make_golden_set.py`** and **`evaluate_rag.py`**: Fixed golden set and end-to-end RAG evaluation
+- **`calibrate_scope.py`**: Calibrate the out-of-scope threshold
+- **`promote_index.py`**: Validate a new index and switch the live alias (with rollback)
+- **`check_encoding.py`**: Diagnose mojibake in files and Qdrant payloads
+
+**Run the retrieval experiments** (change one thing at a time; reports are never overwritten):
+
+```bash
+# 1. baseline on the dev split (raw query)
 python scripts/evaluate_retrieval.py --embedder sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 --mode dense --no-normalize-query
+
 # 2. same, with query normalization
 python scripts/evaluate_retrieval.py --embedder sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 --mode dense
+
 # 3. other embedders, then BM25 and hybrid (optionally --stem, --reranker <model>)
 python scripts/evaluate_retrieval.py --embedder BAAI/bge-m3 --mode dense
 python scripts/evaluate_retrieval.py --embedder <model> --mode hybrid
+
 # 4. end-to-end on a fixed golden set (real LLM calls, costs money)
 python scripts/make_golden_set.py --n 200
 python scripts/evaluate_rag.py
+
 # 5. final numbers, once only
 python scripts/evaluate_retrieval.py --embedder <best> --mode <best> --split test --final
 ```
+
+---
+
+## 🔧 Configuration
+
+*System Optimization Parameters*
+
+### Environment Variables
+
+Create a `.env` file (refer to `.env.example`):
+
+| Variable | Meaning |
+|---|---|
+| `DATASET_REVISION` | Pinned ArabicRAGB commit SHA |
+| `LLM_BASE_URL` · `LLM_API_KEY` · `LLM_MODEL` | OpenAI-compatible provider |
+| `LLM_PRICE_IN_PER_M` · `LLM_PRICE_OUT_PER_M` | USD per 1M tokens, for cost tracking |
+| `EMBEDDING_MODEL` | Default `paraphrase-multilingual-MiniLM-L12-v2` |
+| `QDRANT_URL` · `QDRANT_COLLECTION` | Vector store (production uses the alias `arabicragb_live`) |
+| `RETRIEVAL_MODE` | `hybrid` (default) or `dense`. Measure before trusting hybrid |
+| `TOP_K` | Passages given to the model |
+| `GROUNDING_MODE` · `MIN_SUPPORT` | `strict` (default) removes unsupported sentences; `flag` only reports; `off` |
+| `MIN_DENSE_SCORE` | Out-of-scope threshold; normally set by calibration, not by hand |
+| `CACHE_MAX_ITEMS` · `CACHE_TTL_S` | Answer cache size and lifetime |
+| `ENVIRONMENT` · `CORS_ORIGINS` · `METRICS_TOKEN` | `production` requires explicit origins and a metrics token |
+| `ASK_RATE_LIMIT_PER_MIN` · `TRUST_PROXY` | Per-IP limit; `TRUST_PROXY=1` only behind your own proxy |
+| `MLFLOW_TRACKING_URI` | e.g. `http://localhost:5000` |
+
+> **Note**: The LLM key is only needed for answering and for generation evaluation. Corpus building, indexing and retrieval evaluation do not call the LLM.
+
+### Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| **Backend** | Python, FastAPI, Uvicorn. Stateless: no database, no accounts |
+| **Frontend** | React, TypeScript, Vite, Tailwind CSS (Arabic RTL, single page) |
+| **Retrieval and AI** | `paraphrase-multilingual-MiniLM-L12-v2` (default), BGE-M3 and e5 (to be compared), BM25 + RRF, optional cross-encoder reranker, any OpenAI-compatible LLM |
+| **Data and infra** | Qdrant, Docker, Docker Compose |
+| **MLOps** | DVC, MLflow, GitHub Actions, Prometheus, Grafana |
+| **Testing** | `unittest`/`pytest` (core and backend), Vitest (frontend) |
+
+> The earlier accounts mode (login, conversations, PostgreSQL) is preserved in `backend/app/legacy_main.py` and is **not** served by default.
+
+### Project Structure
+
+<details>
+<summary><b>Click to expand the project tree</b></summary>
+
+```text
+Dalil/
+├── ai/                          # framework-free RAG core (standard library only)
+│   ├── dataset/                 # schema, validation, passage preparation, dev/test split policy
+│   ├── preprocessing/           # Arabic normalization + corpus cleaning
+│   ├── embeddings/              # embedder interface, sentence-transformers wrapper
+│   ├── retrieval/               # Qdrant and NumPy stores, dense retriever, BM25, hybrid (RRF)
+│   ├── reranking/               # optional cross-encoder
+│   ├── context/                 # duplicate removal and context budget
+│   ├── prompts/                 # Arabic prompt v2, injection handling
+│   ├── generation/              # LLM adapter, citation validator, grounding check
+│   ├── guardrails/              # PII masking, injection blocking
+│   ├── observability/           # tracer, cost estimate
+│   ├── orchestration/           # RAG orchestrator, cache, policy config, engine factory
+│   ├── evaluation/              # metrics, golden set, calibration, quality gate
+│   └── pipeline/                # corpus build + data gate, indexing, index promotion
+│
+├── backend/app/                 # public FastAPI app
+├── frontend/                    # React + Tailwind RTL single-page UI
+├── scripts/                     # workflows listed in "Examples"
+├── mlops/                       # baselines, reports, experiment tracking
+├── deployment/                  # production compose override, Prometheus alerts, Grafana
+├── data/                        # processed corpus (generated), evaluation sets
+├── docs/                        # architecture, MLOps, security review, assets
+├── tests/  backend/tests/       # unit tests on synthetic data
+│
+├── params.yaml  dvc.yaml  docker-compose.yml  pyproject.toml  .env.example
+└── README.md
+```
+
+</details>
+
+---
+
+## 🧪 Supported Data
+
+### Dataset: ArabicRAGB
+
+[ArabicRAGB](https://huggingface.co/datasets/HeshamHaroon/ArabicRAGB) is an Arabic RAG benchmark with five dialects and 13,163 query-passage records (train 10,530, test 2,633), pinned to commit `9427b6c04c6bb8c85e45cb32071cf6a7978280d2`. Those records reference **3,500 unique passages in train and 1,980 in test**; most passages serve several queries.
+
+| Property | What it means here |
+|---|---|
+| **Synthetic relevance** | A query's relevant passage is its own `passage_id`. No human judgments; multi-hop queries point to one passage only. |
+| **Precision ceiling** | With one relevant passage, Precision@K can never exceed 1/K. Recall and MRR are the primary metrics. |
+| **No page numbers** | The data has none, so the UI never shows any. |
+| **No dev split** | A deterministic dev subset is carved from train. The test split is used once, at the end (`--final`). |
+| **Corpus choice** | Passages from train and test are indexed; evaluation queries come from the chosen split only. |
+
+### Question Types
+
+- **Modern Standard Arabic** - Formal questions
+- **Dialects** - Five dialects; Maghrebi is expected to be the hardest
+- **Out-of-scope** - Questions the corpus cannot answer, which should be refused
+
+---
+
+## 📊 Evaluation
+
+> [!NOTE]
+> **No measured results yet.** Fill the table only from files in `mlops/reports/`.
 
 | Metric | Meaning |
 |---|---|
@@ -428,10 +483,6 @@ python scripts/evaluate_retrieval.py --embedder <best> --mode <best> --split tes
 | **gold_cited_rate · unsupported_sentence_rate** | Citation and grounding quality (heuristic) |
 | **latency p50/p95 · tokens · cost · error rate** | System metrics |
 
-Each run writes a `_failures.jsonl` with the gold passage's rank, the starting point for failure analysis by dialect. Faithfulness and answer correctness by an LLM judge or human review are **not measured yet**.
-
-### Results (fill from `mlops/reports/`)
-
 | Experiment | Recall@5 | Recall@10 | MRR | nDCG@10 | Hit Rate |
 |---|---|---|---|---|---|
 | Dense, raw query | – | – | – | – | – |
@@ -439,9 +490,11 @@ Each run writes a `_failures.jsonl` with the gold passage's rank, the starting p
 | BGE-M3 | – | – | – | – | – |
 | Hybrid (BM25 + RRF) | – | – | – | – | – |
 
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
+Each run writes a `_failures.jsonl` with the gold passage's rank, the starting point for failure analysis by dialect. Faithfulness and answer correctness by an LLM judge or human review are **not measured yet**.
 
-## MLOps and CI/CD
+---
+
+## 🔁 MLOps and CI/CD
 
 ```mermaid
 flowchart LR
@@ -458,9 +511,9 @@ flowchart LR
 | Tool | Role |
 |---|---|
 | **GitHub Actions** | CI on every PR; tagged releases build images, deploy to staging, wait for approval, then production. A `rollback` workflow redeploys a previous tag. |
-| **DVC** | `dvc repro` runs corpus → index → evaluate (+ golden set and scope calibration). Dataset stays on Hugging Face; Qdrant is not tracked. |
+| **DVC** | `dvc repro` runs corpus → index → evaluate (+ golden set and scope calibration). The dataset stays on Hugging Face; Qdrant is not tracked. |
 | **MLflow** | Compares experiments (embedder, dense vs. hybrid, reranker, prompt). There is no trained model, so no model registry. |
-| **Index promotion** | `scripts/promote_index.py` validates a new collection and its quality, then switches the `arabicragb_live` alias. Rollback is one alias change. |
+| **Index promotion** | `scripts/promote_index.py` validates a new collection and its quality, then switches the `arabicragb_live` alias. |
 | **Monitoring** | Prometheus alerts for errors, latency, refusal spikes, retrieval drift, grounding drop, LLM errors and cost; Grafana dashboard. |
 
 ```bash
@@ -474,57 +527,49 @@ git tag v0.1.0 && git push origin v0.1.0
 > [!TIP]
 > In GitHub, create the `staging` and `production` environments and enable **Required reviewers** on production. That is the manual approval step. Details (Arabic): [`docs/mlops/production-pipeline.md`](docs/mlops/production-pipeline.md).
 
-## Security and Reliability
+---
+
+## 🔒 Security and Reliability
 
 | Mechanism | Details |
 |---|---|
-| **No accounts, no uploads** | The only knowledge source is the fixed dataset; the app only answers questions. |
-| **Guardrails** | PII masked before retrieval, the LLM, the cache key and logs; injection-style requests blocked; length limits. |
+| **No accounts, no uploads** | The only knowledge source is the fixed dataset. |
+| **Guardrails** | PII masked before retrieval, the LLM, the cache key and logs; injection-style requests blocked. |
 | **Rate limiting** | Per client IP, in-process (use Redis for several replicas). |
-| **Untrusted context** | Retrieved passages are escaped inside delimiters and treated as untrusted. |
+| **Untrusted context** | Retrieved passages are escaped inside delimiters. |
 | **Citation enforcement** | Invented source ids never reach the user. |
-| **Secrets** | Environment variables only; never in logs, errors or the admin output. |
+| **Secrets** | Environment variables only; never in logs or errors. |
 | **Production guard** | The app refuses to start in production without explicit CORS origins and a metrics token. |
 | **Safe promotion** | A failed validation or quality gate leaves production untouched. |
 
 A self-review (not an external audit) is in [`docs/security/security-review.md`](docs/security/security-review.md).
 
-## Testing
+---
+
+## ✅ Testing
 
 ```bash
-pip install -e ".[public,dev]"               # + qdrant-client for the live tests below
-ruff check ai backend tests scripts mlops    # lint (config in pyproject.toml)
+pip install -e ".[public,dev]"
+ruff check ai backend tests scripts mlops
 python -m pytest -q                          # unit + HTTP-level FastAPI tests (live-Qdrant tests are skipped)
 
 cd frontend
-npm ci                                       # uses package-lock.json
+npm ci
 npm run typecheck && npm run lint && npm test && npm run build
 ```
 
-Unit tests use synthetic data and need no network, Qdrant or LLM.
-
-**Live Qdrant integration tests** (index, deep validation, retrieval, chunk indexing, alias promote/rollback) run against a real server and are skipped unless `QDRANT_URL` is set:
+Unit tests use synthetic data and need no network, Qdrant or LLM. Live Qdrant integration tests run only when `QDRANT_URL` is set:
 
 ```bash
 docker run -d -p 6333:6333 qdrant/qdrant:v1.12.4
 QDRANT_URL=http://localhost:6333 python -m pytest tests/integration -q
 ```
 
-**Full-stack smoke test without Docker.** `tests/integration/e2e_server.py` starts the *real* backend (`app_factory` → `from_env` → Qdrant → hybrid retrieval → HTTP LLM client) with only the embedder (hashing) and the LLM (local stub) substituted, so it needs no Hugging Face or LLM access. Index a synthetic corpus with `--embedder hashing` first (`tests/integration/synthetic_corpus.py`, then `scripts/build_corpus.py --from-jsonl` and `scripts/index_corpus.py --embedder hashing`). This verifies plumbing, **not** answer quality.
+A full-stack smoke test (`tests/integration/e2e_server.py`) runs the real backend with a hashing embedder and a local LLM stub. It verifies plumbing, **not** answer quality.
 
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
+---
 
-## Design Decisions
-
-- Only **passages** are indexed; evaluation questions are kept out of the index.
-- The query is normalized exactly like the indexed passages, so dialect queries with diacritics are not penalized.
-- The model sees `S1..Sn`, never raw ids, so citations can be verified and invented ones removed.
-- The out-of-scope gate runs **before** generation: it saves cost and prevents invented answers.
-- Hybrid retrieval and the reranker are switchable; keep them only if an experiment shows a gain.
-- The test split stays untouched until one final run with `--final`.
-- No login: abuse protection comes from rate limiting, guardrails, length limits and the cache.
-
-## Known Limitations
+## ⚠️ Known Limitations
 
 - Relevance labels are synthetic, so retrieval metrics only approximate real quality.
 - The scope gate is off until calibrated; the grounding check is a lexical heuristic that can over-remove heavily paraphrased sentences.
@@ -535,7 +580,7 @@ QDRANT_URL=http://localhost:6333 python -m pytest tests/integration -q
 - No automated backups yet; alert thresholds are starting points.
 - Arabic only, and ArabicRAGB is the only knowledge source.
 
-## Roadmap
+## 🗺️ Roadmap
 
 - [ ] Run the full pipeline locally and fix first-run issues
 - [ ] Inspect real passages (`scripts/peek_dataset.py`) and tune the cleaning rules to the noise found
@@ -547,11 +592,15 @@ QDRANT_URL=http://localhost:6333 python -m pytest tests/integration -q
 - [ ] Passage chunking for long passages
 - [ ] Fallback LLM provider and Redis rate limiting
 - [ ] Qdrant snapshots and alert tuning from real traffic
-- [ ] Add a real screenshot to this README (`docs/assets/screenshot.png`)
+- [ ] Add a real screenshot (`docs/assets/screenshot.png`)
 
-## Acknowledgments
+---
 
-Dataset: **ArabicRAGB** by Hesham Haroun (Hugging Face), licensed **CC BY-SA 4.0** according to its Hugging Face metadata. Keep the attribution below, and note that ShareAlike applies to adapted data (for example published passage files or indexes). This is not legal advice.
+## 📖 Citation
+
+*Dataset Reference*
+
+Dalil is built on the **ArabicRAGB** dataset by Hesham Haroun, licensed **CC BY-SA 4.0** according to its Hugging Face metadata. If you use the data, please keep the attribution below, and note that ShareAlike applies to adapted data (for example published passage files or indexes). This is not legal advice.
 
 ```bibtex
 @dataset{arabicragb2025,
@@ -565,13 +614,46 @@ Dataset: **ArabicRAGB** by Hesham Haroun (Hugging Face), licensed **CC BY-SA 4.0
 
 **Code license:** none chosen yet. Add a `LICENSE` file before making the repository public.
 
+---
+
+## 🔗 Related Projects
+
+*Ecosystem and Building Blocks*
+
+| Project | Description |
+|---|---|
+| [Qdrant](https://github.com/qdrant/qdrant) | Vector database used for dense search |
+| [Sentence-Transformers](https://github.com/UKPLab/sentence-transformers) | Multilingual embedding models |
+| [BGE-M3](https://huggingface.co/BAAI/bge-m3) | Candidate stronger multilingual embedder |
+| [FastAPI](https://github.com/fastapi/fastapi) | Backend framework |
+| [DVC](https://github.com/iterative/dvc) · [MLflow](https://github.com/mlflow/mlflow) | Pipeline and experiment tracking |
+| [RAG-Anything](https://github.com/HKUDS/RAG-Anything) | The multimodal RAG framework whose README layout inspired this one |
+
+---
+
+## 🤝 Contribution
+
+*Join the Effort*
+
+Issues and pull requests are welcome. Please open an issue first to discuss larger changes, and keep any new metric honest: it must come from a real run, with the report saved under `mlops/reports/`.
+
 <div align="center">
 
 <img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-<img src="docs/assets/logo.svg" width="72" alt="Dalil logo"/>
+<a href="https://github.com/FadyThabet12/Dalil">
+  <img src="https://img.shields.io/badge/⭐%20Star%20us%20on%20GitHub-1a1a2e?style=for-the-badge&logo=github&logoColor=white">
+</a>
+<a href="https://github.com/FadyThabet12/Dalil/issues">
+  <img src="https://img.shields.io/badge/🐛%20Report%20Issues-ff6b6b?style=for-the-badge&logo=github&logoColor=white">
+</a>
+<a href="https://github.com/FadyThabet12/Dalil/discussions">
+  <img src="https://img.shields.io/badge/💬%20Discussions-4ecdc4?style=for-the-badge&logo=github&logoColor=white">
+</a>
 
-**Dalil · دليل**
+<br/><br/>
+
+**Dalil · دليل** — اسأل بالعربية، واحصل على إجابة موثّقة
 
 Built with Python, FastAPI, React, Qdrant and Arabic RAG.
 
