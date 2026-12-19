@@ -2,7 +2,7 @@
 
 <img src="docs/assets/logo.svg" width="120" height="120" alt="Dalil Logo"/>
 
-# Dalil · دليل: Arabic Grounded RAG Assistant
+# 🧭 Dalil · دليل: Arabic Grounded RAG Assistant
 
 <a href="https://github.com/FadyThabet12/Dalil">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1200&color=00D9FF&center=true&vCenter=true&width=760&lines=Welcome+to+Dalil;Ask+in+Arabic.+Get+grounded+answers.;Hybrid+retrieval+on+the+ArabicRAGB+benchmark;Says+%22this+is+outside+my+data%22+instead+of+guessing" alt="Typing animation" />
@@ -42,7 +42,7 @@
 
 <img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-##  News
+## 🎉 News
 
 - [X] [Now] 🧭 **Dalil is in pre-evaluation.** The code and unit tests exist, but retrieval and answer quality have **not** been measured on ArabicRAGB yet. See [`STATUS.md`](STATUS.md) for what is verified.
 - [X] 🚦 **Quality gates** are in place: a bad corpus fails the build, and a new index goes live only after validation, with one-step rollback.
