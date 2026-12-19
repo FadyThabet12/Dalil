@@ -1,0 +1,16 @@
+# Production override (images built by the release workflow). Usage on the server:
+#   TAG=v1.0.0 IMAGE_PREFIX=ghcr.io/<owner>/<repo> docker compose -f docker-compose.yml -f deployment/compose/docker-compose.prod.yml up -d
+# The backend reads the Qdrant ALIAS `arabicragb_live`; switch/rollback indexes with scripts/promote_index.py. UNTESTED.
+services:
+  backend:
+    image: ${IMAGE_PREFIX:?}/backend:${TAG:?}
+    environment:
+      ENVIRONMENT: production
+      TRUST_PROXY: "1"                                              # only behind your own reverse proxy / load balancer
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION_LIVE:-arabicragb_live}
+    restart: unless-stopped
+    mem_limit: 3g
+  frontend:
+    image: ${IMAGE_PREFIX:?}/frontend:${TAG:?}
+    restart: unless-stopped
+  qdrant: {restart: unless-stopped}

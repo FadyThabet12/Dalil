@@ -1,0 +1,12 @@
+{"title": "ADIP", "schemaVersion": 39, "panels": [
+ {"id": 1, "type": "timeseries", "title": "Requests/s by status", "gridPos": {"x":0,"y":0,"w":12,"h":8},
+  "targets": [{"expr": "sum by (status) (rate(adip_http_requests_total[5m]))"}]},
+ {"id": 2, "type": "timeseries", "title": "Mean request latency (s)", "gridPos": {"x":12,"y":0,"w":12,"h":8},
+  "targets": [{"expr": "rate(adip_http_request_seconds_sum[5m]) / rate(adip_http_request_seconds_count[5m])"}]},
+ {"id": 3, "type": "timeseries", "title": "Retrieval / generation latency (s)", "gridPos": {"x":0,"y":8,"w":12,"h":8},
+  "targets": [{"expr": "rate(adip_retrieval_s_sum[5m]) / rate(adip_retrieval_s_count[5m])", "legendFormat": "retrieval"},
+              {"expr": "rate(adip_generation_s_sum[5m]) / rate(adip_generation_s_count[5m])", "legendFormat": "generation"}]},
+ {"id": 4, "type": "timeseries", "title": "LLM tokens/s", "gridPos": {"x":12,"y":8,"w":12,"h":8},
+  "targets": [{"expr": "sum by (kind) (rate(adip_llm_tokens_total[5m]))"}]},
+ {"id": 5, "type": "stat", "title": "Insufficient-evidence answers", "gridPos": {"x":0,"y":16,"w":12,"h":4},
+  "targets": [{"expr": "adip_insufficient_evidence_total"}]}]}

@@ -1,0 +1,35 @@
+# Prometheus alert rules (C4 'Observability: traces, cost, drift, alerts'). Thresholds are STARTING POINTS: tune from real traffic.
+# NOT VERIFIED against a running Prometheus. Validate with: promtool check rules deployment/monitoring/alerts.yml
+groups:
+  - name: adip
+    rules:
+      - alert: BackendDown
+        expr: up{job="adip-backend"} == 0
+        for: 2m
+        annotations: {summary: "ADIP backend is down"}
+      - alert: HighErrorRate
+        expr: sum(rate(adip_http_requests_total{status=~"5.."}[5m])) / sum(rate(adip_http_requests_total[5m])) > 0.05
+        for: 10m
+        annotations: {summary: "More than 5% of requests fail with 5xx"}
+      - alert: SlowAnswers
+        expr: rate(adip_answer_seconds_sum[10m]) / rate(adip_answer_seconds_count[10m]) > 15
+        for: 10m
+        annotations: {summary: "Mean answer time above 15 s (LLM or retrieval slow)"}
+      - alert: LLMErrors
+        expr: increase(adip_llm_errors_total[10m]) > 5
+        annotations: {summary: "LLM provider failing: check key, quota or provider status"}
+      - alert: RefusalSpike
+        expr: sum(rate(adip_asks_total{status="out_of_scope"}[30m])) / sum(rate(adip_asks_total[30m])) > 0.5
+        for: 30m
+        annotations: {summary: "Over half of questions are out of scope: users want something the data lacks, or the scope gate/index is broken"}
+      - alert: RetrievalDrift
+        expr: (rate(adip_dense_top1_sum[1h]) / rate(adip_dense_top1_count[1h])) < 0.8 * (rate(adip_dense_top1_sum[24h]) / rate(adip_dense_top1_count[24h]))
+        for: 1h
+        annotations: {summary: "Mean best-match relevance fell >20% vs the 24h baseline: query drift or index/embedding problem"}
+      - alert: GroundingDrop
+        expr: rate(adip_grounding_score_sum[1h]) / rate(adip_grounding_score_count[1h]) < 0.6
+        for: 1h
+        annotations: {summary: "Answers are less grounded in sources: possible prompt/model regression"}
+      - alert: CostBudget
+        expr: increase(adip_llm_cost_usd_total[1h]) > 5
+        annotations: {summary: "LLM spend above the example budget of 5 USD/hour: set your own threshold"}
