@@ -23,5 +23,5 @@ jobs:
       - run: dvc metrics show
       - run: python scripts/quality_gate.py mlops/reports/retrieval_dev_latest.json
       - run: dvc push
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: {name: reports, path: mlops/reports/}
