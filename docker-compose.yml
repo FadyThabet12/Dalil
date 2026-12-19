@@ -1,0 +1,63 @@
+# Public question-box mode: Qdrant + backend + frontend. No database, no accounts. NOT VERIFIED (no Docker in the build sandbox).
+# Order:  docker compose up -d qdrant
+#         docker compose --profile init run --rm indexer        # once per dataset revision (build corpus + index)
+#         docker compose up --build -d backend frontend          # open http://localhost:8080
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    volumes: [qdrant:/qdrant/storage]
+    ports: ["127.0.0.1:6333:6333"]
+  backend:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-arabicragb_dev}
+      TRUST_PROXY: "1"          # nginx (frontend) is the only public entry and overwrites X-Forwarded-For; needed for per-visitor rate limits
+      PASSAGES_PATH: /srv/data/processed/passages.jsonl
+      QUERIES_PATH: /srv/data/processed/queries.jsonl
+      RAG_CONFIG_PATH: /srv/mlops/baselines/rag_config.json
+    volumes:
+      - ./data/processed:/srv/data/processed:ro
+      - ./mlops/baselines:/srv/mlops/baselines:ro
+    depends_on: {qdrant: {condition: service_started}}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 15s
+      retries: 8
+      start_period: 120s
+  frontend:
+    build: {context: frontend}
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [backend]
+  indexer:
+    profiles: ["init"]
+    build: {context: ., dockerfile: deployment/docker/ml.Dockerfile}
+    env_file: .env
+    environment: {QDRANT_URL: "http://qdrant:6333"}
+    volumes: ["./data:/srv/data", "./mlops:/srv/mlops"]
+    depends_on: [qdrant]
+    command: ["sh", "-c", "python scripts/build_corpus.py --revision $${DATASET_REVISION:?pin it} && python scripts/index_corpus.py --collection $${QDRANT_COLLECTION:-arabicragb_dev}"]
+  mlflow:
+    profiles: ["mlops"]
+    image: ghcr.io/mlflow/mlflow:v2.17.2   # verify this tag exists; pin deliberately
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --default-artifact-root /mlflow/artifacts
+    volumes: [mlflow:/mlflow]
+    ports: ["127.0.0.1:5000:5000"]
+  prometheus:
+    profiles: ["monitoring"]
+    image: prom/prometheus:v2.55.1
+    volumes: ["./deployment/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro",
+              "./deployment/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro",
+              "./deployment/monitoring/metrics_token:/etc/prometheus/metrics_token:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    profiles: ["monitoring"]
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}   # local only (bound to 127.0.0.1): set a real password before exposing
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes: ["./deployment/monitoring/grafana:/etc/grafana/provisioning:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+volumes: {qdrant: {}, mlflow: {}}

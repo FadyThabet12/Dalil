@@ -1,0 +1,14 @@
+dataset:
+  revision: 9427b6c04c6bb8c85e45cb32071cf6a7978280d2   # pinned from scripts/inspect_dataset.py
+embedding:
+  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+index:
+  collection: auto                    # versioned name; promote to the alias only after validation + gate
+eval:
+  mode: dense                         # dense | bm25 | hybrid
+  top_k: 10
+  extra_args: ""                      # e.g. "--stem" or "--reranker <model>"
+golden:
+  n: 200
+scope:
+  target_in_scope_pass: 0.98   # share of known in-scope questions the out-of-scope gate must let through

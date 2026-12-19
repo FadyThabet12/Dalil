@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="Dalil - Arabic RAG assistant">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1a24"/><stop offset="0.55" stop-color="#15384a"/><stop offset="1" stop-color="#1e5168"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#f5a524"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1"/><stop offset="0.5" stop-color="#d946ef"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tile" width="84" height="84" patternUnits="userSpaceOnUse">
+      <rect x="21" y="21" width="42" height="42" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5"/>
+      <rect x="21" y="21" width="42" height="42" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5" transform="rotate(45 42 42)"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#tile)"/>
+  <circle cx="640" cy="150" r="300" fill="url(#glow)"/>
+
+  <!-- compass mark (the "guide") -->
+  <g transform="translate(190 168)">
+    <circle r="78" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <circle r="62" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="3 9"/>
+    <g transform="rotate(38)">
+      <polygon points="0,-58 15,0 0,58 -15,0" fill="#ffffff" fill-opacity="0.22"/>
+      <polygon points="0,-58 15,0 -15,0" fill="url(#gold)"/>
+    </g>
+    <circle r="7" fill="#0a1a24" stroke="url(#gold)" stroke-width="3"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="640" y="198" text-anchor="middle" direction="rtl" font-size="150" font-weight="700" fill="url(#gold)"
+        font-family="'Noto Naskh Arabic','Amiri','Traditional Arabic','Geeza Pro','Segoe UI',Tahoma,serif">دليل</text>
+  <text x="640" y="246" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="20" fill="#d7ecf7"
+        font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">DALIL</text>
+  <text x="640" y="290" text-anchor="middle" font-size="20" fill="#9fc6d9"
+        font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">Ask in Arabic  ·  Get grounded answers  ·  See the sources</text>
+
+  <!-- citation chips S1 S2 S3 -->
+  <g font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">
+    <g transform="translate(1000 112)"><rect width="84" height="46" rx="23" fill="#6366f1"/><text x="42" y="31">S1</text></g>
+    <g transform="translate(1050 176)"><rect width="84" height="46" rx="23" fill="#d946ef"/><text x="42" y="31">S2</text></g>
+    <g transform="translate(1000 240)"><rect width="84" height="46" rx="23" fill="#f59e0b"/><text x="42" y="31">S3</text></g>
+  </g>
+  <path d="M1000 135 C 960 135 960 199 1050 199 M1000 263 C 960 263 960 199 1050 199" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 6"/>
+
+  <rect y="334" width="1280" height="6" fill="url(#brand)"/>
+</svg>

@@ -1,0 +1,28 @@
+# UNTESTED (dvc not installed in the build sandbox). Qdrant is an external side effect: DVC tracks the manifest, not the DB.
+stages:
+  build_corpus:
+    cmd: python scripts/build_corpus.py --revision ${dataset.revision} --out data/processed   # exits non-zero if the corpus data-gate fails
+    params: [dataset]
+    outs: [data/processed/passages.jsonl, data/processed/queries.jsonl, data/processed/report.json, data/processed/excluded.jsonl]
+  index:
+    cmd: python scripts/index_corpus.py --embedder ${embedding.model} --collection ${index.collection} --manifest data/processed/index_manifest.json
+    deps: [data/processed/passages.jsonl, ai/pipeline/indexing/indexer.py]
+    params: [embedding, index]
+    outs: [data/processed/index_manifest.json]
+  eval_retrieval:
+    cmd: python scripts/evaluate_retrieval.py --embedder ${embedding.model} --mode ${eval.mode} --top-k ${eval.top_k} --split dev ${eval.extra_args} --latest-path mlops/reports/retrieval_dev_latest.json
+    deps: [data/processed/passages.jsonl, data/processed/queries.jsonl, scripts/evaluate_retrieval.py, ai/retrieval]
+    params: [embedding, eval]
+    metrics:
+      - mlops/reports/retrieval_dev_latest.json: {cache: false}
+  # The next two need a REVIEWED data/evaluation/unanswerable.txt (see unanswerable_starter.txt). Without it they fail on purpose.
+  golden:
+    cmd: python scripts/make_golden_set.py --n ${golden.n}
+    deps: [data/processed/queries.jsonl, scripts/make_golden_set.py]
+    params: [golden]
+    outs: [data/evaluation/golden.jsonl]
+  calibrate_scope:
+    cmd: python scripts/calibrate_scope.py --embedder ${embedding.model} --target-in-scope-pass ${scope.target_in_scope_pass}
+    deps: [data/processed/passages.jsonl, data/processed/queries.jsonl, scripts/calibrate_scope.py]
+    params: [embedding, scope]
+    outs: [mlops/baselines/rag_config.json: {cache: false}]

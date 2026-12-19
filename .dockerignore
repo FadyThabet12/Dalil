@@ -1,0 +1,15 @@
+# Build context for backend/Dockerfile and deployment/docker/ml.Dockerfile (both COPY only ai/ backend/ mlops/ scripts/ + pyproject).
+# Excluded from the context only; nothing on disk is touched. data/ is mounted as a volume at run time, never baked in.
+.git
+.github
+.env
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+frontend/node_modules
+frontend/dist
+data
+mlruns
+docs

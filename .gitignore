@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+data/raw/
+data/processed/
+.venv/
+mlruns/
+*.egg-info/
+deployment/monitoring/metrics_token
+frontend/dist/
+
+# local-only files
+docker-compose.override.yml
+q.txt
+.pytest_cache/
+.ruff_cache/

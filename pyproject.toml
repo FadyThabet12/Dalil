@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ai*", "backend*", "mlops*"]
+
+[project]
+name = "dalil"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Dalil: Arabic RAG question answering over the fixed ArabicRAGB corpus"
+
+[project.optional-dependencies]
+# ai/ core has NO required runtime deps (stdlib only). Heavy deps are lazy-imported.
+ml = ["datasets", "huggingface_hub", "sentence-transformers", "torch", "qdrant-client>=1.12,<1.14"]  # server pinned to 1.12.4 in compose: client minor must be within 1
+public = ["fastapi", "uvicorn[standard]", "pydantic>=2"]
+backend = ["fastapi", "uvicorn[standard]", "pydantic>=2", "pydantic-settings", "sqlalchemy>=2",
+           "alembic", "psycopg[binary]", "pyjwt", "passlib[argon2]", "prometheus-client"]
+mlops = ["dvc", "mlflow", "ragas"]
+dev = ["pytest", "ruff", "httpx", "numpy"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+# Correctness-focused set (pycodestyle, pyflakes, bugbear). Pinned explicitly so a newer ruff's changed defaults cannot
+# silently turn CI red. Stylistic families (import sorting, pyupgrade) are not enforced: they would reformat ~100 files.
+select = ["E", "F", "W", "B"]
+# Compact one-line style is used deliberately in places.
+# B008: FastAPI's documented `Depends()` default idiom.  B905: zip(strict=) is a style choice here (inputs are equal-length by construction).
+ignore = ["E701", "E702", "E731", "E401", "E402", "E741", "E501", "B008", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "backend/tests"]
