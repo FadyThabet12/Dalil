@@ -37,7 +37,7 @@ jobs:
           tags: ${{ env.IMAGE }}:${{ github.ref_name }},${{ env.IMAGE }}:${{ github.sha }}
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with: {image-ref: "${{ env.IMAGE }}:${{ github.sha }}", severity: CRITICAL, ignore-unfixed: true, exit-code: "1"}
   staging:
     needs: build
