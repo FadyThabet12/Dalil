@@ -1,0 +1,27 @@
+name: deploy
+description: Pull a tagged release on a docker-compose host, migrate, start, and smoke-test /ready
+inputs:
+  tag: {required: true}
+  host: {required: true}
+  user: {required: true}
+  ssh_key: {required: true}
+  path: {required: true}
+  url: {required: true}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: {SSH_KEY: "${{ inputs.ssh_key }}"}
+      run: |
+        mkdir -p ~/.ssh && echo "$SSH_KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+        ssh-keyscan -H "${{ inputs.host }}" >> ~/.ssh/known_hosts
+        SSH="ssh -i ~/.ssh/id ${{ inputs.user }}@${{ inputs.host }}"
+        scp -i ~/.ssh/id -r docker-compose.yml deployment "${{ inputs.user }}@${{ inputs.host }}:${{ inputs.path }}/"
+        $SSH "cd ${{ inputs.path }} && export TAG=${{ inputs.tag }} IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,} \
+          && C='docker compose -f docker-compose.yml -f deployment/compose/docker-compose.prod.yml' \
+          && \$C pull && \$C up -d --remove-orphans"
+        # smoke test: /ready must report postgres + non-empty corpus index + configured LLM (retry for up to 3 min)
+        for i in $(seq 1 18); do
+          if curl -fsS "${{ inputs.url }}/api/v1/ready" >/dev/null; then echo "ready"; exit 0; fi; sleep 10
+        done
+        echo "::error::/ready did not become healthy: roll back with the rollback workflow"; exit 1

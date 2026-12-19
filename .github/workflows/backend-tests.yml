@@ -1,0 +1,14 @@
+name: backend-and-ai-tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pytest "ruff==0.8.6" pyjwt numpy fastapi httpx pydantic sqlalchemy prometheus-client
+      - run: ruff check ai backend tests scripts mlops
+      # pytest collects both the unittest-style suites and the HTTP-level FastAPI tests; live-Qdrant tests skip without QDRANT_URL
+      - run: python -m pytest -q
+      - run: python -m compileall -q ai backend mlops scripts

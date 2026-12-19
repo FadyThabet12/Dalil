@@ -1,0 +1,27 @@
+# Manual ML/data pipeline: dvc repro (build corpus -> index -> evaluate) with a Qdrant service container.
+# Needs secrets: DVC_REMOTE_* (e.g. AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY) and optionally MLFLOW_TRACKING_URI. NOT RUN YET.
+name: data-pipeline
+on: {workflow_dispatch: {}}
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    services:
+      qdrant: {image: "qdrant/qdrant:v1.12.4", ports: ["6333:6333"]}
+    env:
+      QDRANT_URL: http://localhost:6333
+      MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[ml,mlops,dev]" torch --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: dvc pull || echo "no remote cache yet"
+      - run: dvc repro
+      - run: dvc metrics show
+      - run: python scripts/quality_gate.py mlops/reports/retrieval_dev_latest.json
+      - run: dvc push
+      - uses: actions/upload-artifact@v4
+        with: {name: reports, path: mlops/reports/}

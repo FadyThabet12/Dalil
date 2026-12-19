@@ -1,0 +1,69 @@
+# CD: tag vX.Y.Z -> test -> build+scan images -> staging (auto) -> production (manual approval via GitHub Environment)
+# NOT RUN YET. Needs: repo on GitHub, Environments "staging" and "production" (add required reviewers to production),
+# and environment secrets DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_PATH, PUBLIC_URL.
+name: release
+on:
+  push: {tags: ["v*.*.*"]}
+permissions: {contents: read, packages: write}
+concurrency: {group: release, cancel-in-progress: false}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyjwt numpy
+      - run: python -m unittest discover -s tests -t . && python -m unittest discover -s backend/tests -t .
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {name: backend,  context: ".",        file: backend/Dockerfile}
+          - {name: frontend, context: frontend,   file: frontend/Dockerfile}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/${{ matrix.name }}" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: {registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.ref_name }},${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+      - uses: aquasecurity/trivy-action@0.28.0
+        with: {image-ref: "${{ env.IMAGE }}:${{ github.sha }}", severity: CRITICAL, ignore-unfixed: true, exit-code: "1"}
+  staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/deploy
+        with:
+          tag: ${{ github.ref_name }}
+          host: ${{ secrets.DEPLOY_HOST }}
+          user: ${{ secrets.DEPLOY_USER }}
+          ssh_key: ${{ secrets.DEPLOY_SSH_KEY }}
+          path: ${{ secrets.DEPLOY_PATH }}
+          url: ${{ secrets.PUBLIC_URL }}
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production        # configure "Required reviewers" on this environment => manual approval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/deploy
+        with:
+          tag: ${{ github.ref_name }}
+          host: ${{ secrets.DEPLOY_HOST }}
+          user: ${{ secrets.DEPLOY_USER }}
+          ssh_key: ${{ secrets.DEPLOY_SSH_KEY }}
+          path: ${{ secrets.DEPLOY_PATH }}
+          url: ${{ secrets.PUBLIC_URL }}

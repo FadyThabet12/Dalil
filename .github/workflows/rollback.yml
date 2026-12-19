@@ -1,0 +1,19 @@
+name: rollback
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: "Previously released tag, e.g. v1.2.0", required: true}
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/deploy
+        with:
+          tag: ${{ inputs.tag }}
+          host: ${{ secrets.DEPLOY_HOST }}
+          user: ${{ secrets.DEPLOY_USER }}
+          ssh_key: ${{ secrets.DEPLOY_SSH_KEY }}
+          path: ${{ secrets.DEPLOY_PATH }}
+          url: ${{ secrets.PUBLIC_URL }}
