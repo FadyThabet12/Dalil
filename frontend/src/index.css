@@ -1,0 +1,59 @@
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-600.css";
+@import "@fontsource/cairo/arabic-900.css";
+@tailwind base; @tailwind components; @tailwind utilities;
+
+/* ---- design tokens: blue (action) / turquoise (verified) / gold (highlight) on a light, airy ground ---- */
+:root {
+  --bg: #f6fafe; --bg-2: #eaf4fb; --surface: rgba(255, 255, 255, .82); --surface-solid: #ffffff;
+  --ink: #0d1b3e; --muted: #546584; --line: rgba(37, 99, 235, .16); --line-strong: rgba(37, 99, 235, .34);
+  --blue: #1d4ed8; --blue-2: #2563eb; --teal: #0f766e; --teal-soft: #ccfbf1; --gold: #8a5a10; --gold-soft: #fdf1d3;
+  --blue-soft: #e0ecff; --danger-soft: #ffe4e6; --danger: #be123c;
+  --glow: 0 18px 50px -18px rgba(37, 99, 235, .35), 0 2px 10px rgba(13, 148, 136, .12);
+  color-scheme: light;
+}
+.dark {
+  --bg: #090f1f; --bg-2: #0c1730; --surface: rgba(16, 26, 50, .82); --surface-solid: #101a32;
+  --ink: #e9efff; --muted: #9fb0d1; --line: rgba(120, 170, 255, .2); --line-strong: rgba(120, 170, 255, .45);
+  --blue: #7fb0ff; --blue-2: #3b82f6; --teal: #2dd4bf; --teal-soft: rgba(45, 212, 191, .16); --gold: #f5c363; --gold-soft: rgba(245, 195, 99, .15);
+  --blue-soft: rgba(59, 130, 246, .2); --danger-soft: rgba(244, 63, 94, .16); --danger: #fda4af;
+  --glow: 0 18px 60px -20px rgba(59, 130, 246, .5), 0 2px 12px rgba(45, 212, 191, .12);
+  color-scheme: dark;
+}
+html, body, #root { min-height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color .25s, color .25s; }
+:focus-visible { outline: 3px solid var(--blue-2); outline-offset: 2px; border-radius: 8px; }
+
+@layer components {
+  .glass { background: var(--surface); border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .ask-box { background: var(--surface); border: 1.5px solid var(--line-strong); box-shadow: var(--glow); backdrop-filter: blur(14px); transition: box-shadow .2s, border-color .2s; }
+  .ask-box:focus-within { border-color: var(--blue-2); box-shadow: var(--glow), 0 0 0 4px rgba(37, 99, 235, .16); }
+  .btn-ask { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 8px 22px -8px rgba(37, 99, 235, .7); }
+  .btn-ask:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-ask:disabled { opacity: .45; cursor: not-allowed; }
+  .pill { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .nav-link { color: var(--muted); transition: color .15s; }
+  .nav-link:hover { color: var(--ink); }
+  .nav-link[aria-current="page"] { color: var(--ink); font-weight: 700; }
+}
+
+/* ---- ambient background: soft turquoise / gold / blue washes (decorative, aria-hidden) ---- */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(1200px 600px at 50% -10%, var(--bg-2), var(--bg)); }
+.ambient i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+.dark .ambient i { opacity: .28; }
+.ambient .a { width: 34vw; height: 34vw; min-width: 260px; top: -8vw; left: -6vw; background: radial-gradient(circle, #fcd98a, transparent 70%); }
+.ambient .b { width: 30vw; height: 30vw; min-width: 240px; top: 4vw; right: -8vw; background: radial-gradient(circle, #8ec5ff, transparent 70%); }
+.ambient .c { width: 36vw; height: 36vw; min-width: 280px; bottom: -12vw; right: -6vw; background: radial-gradient(circle, #5eead4, transparent 70%); }
+.ambient .d { width: 26vw; height: 26vw; min-width: 200px; bottom: -6vw; left: 6vw; background: radial-gradient(circle, #bfdbfe, transparent 70%); }
+
+.wordmark { font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif; font-weight: 900; line-height: 1.45; padding-bottom: .08em; background: linear-gradient(120deg, #1d4ed8 15%, #0ea5e9 60%, #14b8a6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dark .wordmark { background: linear-gradient(120deg, #93c5fd 10%, #38bdf8 55%, #5eead4); -webkit-background-clip: text; background-clip: text; }
+.halo::before, .halo::after { content: ""; position: absolute; inset: -6px; border-radius: 9999px; border: 1px solid rgba(37, 99, 235, .22); pointer-events: none; }
+.halo::after { inset: -13px; border-color: rgba(20, 184, 166, .16); }
+.prose-ar { line-height: 2.1; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.orbit-spin { transform-origin: 50% 50%; animation: spin-slow 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } * { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

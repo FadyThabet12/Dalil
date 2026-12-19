@@ -1,0 +1,7 @@
+# Without this, `COPY . .` overwrites the container's freshly installed node_modules with the host's
+# (wrong OS/arch binaries for esbuild/rollup) and ships build output / env files into the image layers.
+node_modules
+dist
+coverage
+.env*
+npm-debug.log*
