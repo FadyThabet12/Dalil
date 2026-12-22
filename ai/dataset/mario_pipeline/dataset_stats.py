@@ -15,7 +15,6 @@ from __future__ import annotations
 import re
 from collections import Counter
 from pathlib import Path
-from typing import Iterable
 
 from .config import PROCESSED_DIR, STATISTICS_JSON
 
@@ -83,7 +82,6 @@ def compute_statistics(passages: list[dict], preprocessed: list[dict] | None = N
     ids = [p.get("id") for p in passages]
     id_counter = Counter(ids)
     duplicate_ids = sum(1 for c in id_counter.values() if c > 1)
-    duplicate_id_groups = sum(1 for c in id_counter.values() if c > 1 for _ in [c])
     # unique ids that occur more than once
     dup_id_keys = [k for k, c in id_counter.items() if c > 1]
 
