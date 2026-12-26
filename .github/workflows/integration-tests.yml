@@ -10,7 +10,7 @@ jobs:
     env:
       QDRANT_URL: http://localhost:6333
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       # qdrant-client is pinned in pyproject (>=1.12,<1.14) to match the 1.12.4 server; `ml` also pulls torch, so install just what these tests need

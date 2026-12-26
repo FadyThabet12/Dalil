@@ -10,7 +10,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install pyjwt numpy
@@ -24,7 +24,7 @@ jobs:
           - {name: backend,  context: ".",        file: backend/Dockerfile}
           - {name: frontend, context: frontend,   file: frontend/Dockerfile}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/${{ matrix.name }}" >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/deploy
         with:
           tag: ${{ github.ref_name }}
@@ -58,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production        # configure "Required reviewers" on this environment => manual approval
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/deploy
         with:
           tag: ${{ github.ref_name }}
