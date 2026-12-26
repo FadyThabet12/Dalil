@@ -4,7 +4,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cp .env.example .env && echo "GRAFANA_PASSWORD=ci" >> .env
       - run: docker compose --profile monitoring --profile init config -q
       - run: docker compose build backend frontend
