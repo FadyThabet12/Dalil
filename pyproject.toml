@@ -13,7 +13,7 @@ description = "Dalil: Arabic RAG question answering over the fixed ArabicRAGB co
 
 [project.optional-dependencies]
 # ai/ core has NO required runtime deps (stdlib only). Heavy deps are lazy-imported.
-ml = ["datasets", "huggingface_hub", "sentence-transformers", "torch", "qdrant-client>=1.12,<1.14"]  # server pinned to 1.12.4 in compose: client minor must be within 1
+ml = ["datasets", "huggingface_hub", "sentence-transformers", "torch", "qdrant-client>=1.12,<1.22"]  # server pinned to 1.12.4 in compose: client minor must be within 1
 public = ["fastapi", "uvicorn[standard]", "pydantic>=2"]
 backend = ["fastapi", "uvicorn[standard]", "pydantic>=2", "pydantic-settings", "sqlalchemy>=2",
            "alembic", "psycopg[binary]", "pyjwt", "passlib[argon2]", "prometheus-client"]
