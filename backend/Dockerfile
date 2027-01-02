@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.15-slim
 WORKDIR /srv
 COPY pyproject.toml .
 ENV PIP_DEFAULT_TIMEOUT=300 PIP_RETRIES=10
